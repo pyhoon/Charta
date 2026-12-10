@@ -1,0 +1,83 @@
+AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=json
+Library3=javaobject
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=|relative|..\..\source\ChartaTextMetrics
+Module13=|relative|..\..\source\ChartaTickSet
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaUnits
+Module16=|relative|..\..\source\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=3
+NumberOfModules=16
+Version=10.7
+@EndOfDesignText@
+'Headless B4J server example: generate PNG and SVG without a UI.
+'Run from the IDE, or build and run the jar; outputs land in File.DirApp.
+
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+
+End Sub
+
+Sub AppStart (Args() As String)
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.Width = 640
+	c.Height = 320
+	c.Title = "Revenue by quarter"
+	c.ValueFormat = "#,##0"
+	c.Metrics.UseStub = False
+
+	Dim cats As List
+	cats.Initialize
+	cats.Add("Q1")
+	cats.Add("Q2")
+	cats.Add("Q3")
+	cats.Add("Q4")
+
+	Dim vals As List
+	vals.Initialize
+	vals.Add(1200)
+	vals.Add(1450)
+	vals.Add(1600)
+	vals.Add(1800)
+
+	c.SetCategories(cats)
+	c.AddSeries("Revenue", vals)
+
+	Dim sc As ChartaScene = c.Build
+	If c.Errors.HasErrors Then
+		For Each d As ChartaDiagnostic In c.Errors.Items
+			Log(d.Code & ": " & d.Message)
+		Next
+		Return
+	End If
+
+	If ChartaPng.RenderToFile(sc, 144, File.DirApp, "chart.png") = False Then
+		Log("PNG export failed")
+	End If
+	File.WriteString(File.DirApp, "chart.svg", ChartaSvg.Render(sc))
+
+	Log("Charta server example wrote:")
+	Log("  " & File.Combine(File.DirApp, "chart.png"))
+	Log("  " & File.Combine(File.DirApp, "chart.svg"))
+End Sub

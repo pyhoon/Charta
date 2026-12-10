@@ -32,14 +32,14 @@ Version=14.2
 #Region Project Attributes
 	#ApplicationLabel: Charta
 	#VersionCode: 1
-	#VersionName: 0.1
+	#VersionName: 0.9
 	#SupportedOrientations: unspecified
 	#EdgeToEdgeOldDevices: True
 #End Region
 #Region Project Copyright
 #LibraryName: Charta
 #LibraryAuthor: Aeric Poon
-#LibraryVersion: 0.1
+#LibraryVersion: 0.9
 #End Region
 #Region Activity Attributes
 	#FullScreen: False

@@ -33,7 +33,7 @@ Version=10.7
 #Region Project Copyright
 #LibraryName: Charta
 #LibraryAuthor: Aeric Poon
-#LibraryVersion: 0.1
+#LibraryVersion: 0.9
 'Builds the Charta library. It also runs as a console smoke check so the
 'command-line build proves the modules link (tools/test.ps1, tools/package-b4xlib.ps1).
 #End Region

@@ -15,17 +15,15 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **M6 complete (Repot bridge).** The core compiles on B4J and B4A and
-passes 140 checks (`tools/test.ps1`), plus an 11-check end-to-end Repot bridge
-test (`tools/test-repot.ps1`); `dist\Charta.b4xlib` is built by
-`tools/package-b4xlib.ps1`. Implemented: line, bar, stacked bar, horizontal
-bar, pie and donut with axes, ticks, title and legend; PNG at an explicit DPI
-(B4J Java2D headless, B4A Android Canvas); a pure-B4X deterministic SVG
-backend; SVG goldens; and a Level-1 Repot bridge that renders a chart PNG into
-a template's resource folder. The B4A backend is compile-verified; emulator
-smoke is pending. See [PLAN.md](PLAN.md) for architecture, milestones and
-scope, and [docs/decisions](docs/decisions/README.md) for the accepted identity
-(ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
+Status: **0.9.0 release candidate (M7 complete).** The core compiles on B4J
+and B4A; the main suite passes 140 checks and the Repot bridge passes 11.
+`tools/ci.ps1` runs every gate: main suite, bridge, B4J server/desktop
+examples, B4A library, B4A example and packaging. `dist\Charta.b4xlib` is
+built by `tools/package-b4xlib.ps1`. The B4A backend is compile-verified and
+awaits the emulator smoke run. 1.0 is gated on that run and on flipping the
+chart builder's metrics default to platform text. See [PLAN.md](PLAN.md),
+[docs/api.md](docs/api.md) and [docs/compatibility.md](docs/compatibility.md).
+Nothing is published yet.
 
 The name is always qualified as **"Charta for B4X"**; the bare name is used by
 several unrelated chart and PDF products outside the B4X ecosystem.
@@ -91,7 +89,18 @@ template there first).
 SVG golden fixtures. `-WriteGolden` regenerates
 `fixtures/*/expected/scene.svg`. `tools/test-repot.ps1` runs the end-to-end
 Repot bridge fixture (requires `Repot.b4xlib` and PDFBox in the additional
-libraries folder). See [docs/testing.md](docs/testing.md).
+libraries folder). `tools/ci.ps1` runs every gate, including the examples and
+the B4A builds. See [docs/testing.md](docs/testing.md).
+
+## Examples
+
+| Example | Shows |
+|---------|-------|
+| [`examples/b4j-server`](examples/b4j-server) | Headless PNG and SVG generation |
+| [`examples/b4j-desktop`](examples/b4j-desktop) | A JavaFX window displaying a chart |
+| [`examples/b4a`](examples/b4a) | An Activity displaying a chart |
+
+See [examples/README.md](examples/README.md).
 
 ## Related projects
 

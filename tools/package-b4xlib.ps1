@@ -49,7 +49,7 @@ Get-ChildItem -Path $src -Filter "*.bas" -File |
 
 # Manifest (provisional).
 $manifest = @"
-Version=0.1
+Version=0.9
 B4J.DependsOn=Json, JavaObject
 B4A.DependsOn=Json, JavaObject, XUI
 "@

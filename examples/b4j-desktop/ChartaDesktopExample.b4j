@@ -1,0 +1,95 @@
+AppType=JavaFX
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=jfx
+Library3=json
+Library4=javaobject
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=|relative|..\..\source\ChartaTextMetrics
+Module13=|relative|..\..\source\ChartaTickSet
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaUnits
+Module16=|relative|..\..\source\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=4
+NumberOfModules=16
+Version=10.7
+@EndOfDesignText@
+'B4J desktop example: render a chart to PNG and show it in a window.
+
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+	Private fx As JFX
+End Sub
+
+Sub AppStart (Form1 As Form, Args() As String)
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "line"
+	c.Width = 680
+	c.Height = 380
+	c.Title = "Monthly trend"
+	c.Subtitle = "Units sold"
+	c.ValueFormat = "#,##0"
+	c.Metrics.UseStub = False
+
+	Dim cats As List
+	cats.Initialize
+	cats.Add("Jan")
+	cats.Add("Feb")
+	cats.Add("Mar")
+	cats.Add("Apr")
+	cats.Add("May")
+	cats.Add("Jun")
+
+	Dim vals As List
+	vals.Initialize
+	vals.Add(120)
+	vals.Add(145)
+	vals.Add(132)
+	vals.Add(168)
+	vals.Add(190)
+	vals.Add(210)
+
+	c.SetCategories(cats)
+	c.AddSeries("Direct", vals)
+
+	Dim sc As ChartaScene = c.Build
+	If c.Errors.HasErrors Then
+		For Each d As ChartaDiagnostic In c.Errors.Items
+			Log(d.Code & ": " & d.Message)
+		Next
+		Return
+	End If
+
+	If ChartaPng.RenderToFile(sc, 144, File.DirApp, "chart.png") = False Then
+		Log("PNG export failed")
+		Return
+	End If
+
+	Form1.Title = "Charta desktop example"
+	Form1.WindowWidth = 700
+	Form1.WindowHeight = 460
+	Dim p As Pane
+	p.Initialize("")
+	Form1.RootPane.AddNode(p, 0, 0, 700, 460)
+	Dim iv As ImageView
+	iv.Initialize("")
+	p.AddNode(iv, 10, 10, 680, 400)
+	iv.SetImage(fx.LoadImage(File.DirApp, "chart.png"))
+End Sub

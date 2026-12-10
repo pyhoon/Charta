@@ -3,7 +3,7 @@
 All notable changes to Charta are recorded here. The format follows
 Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 
-## 0.1.0 — unreleased
+## 0.9.0 - release candidate
 
 ### Added
 
@@ -42,14 +42,24 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   write a chart PNG into a template resource folder and return its name. The
   end-to-end fixture loads a real `.repot` template, builds through Repot and
   asserts the chart reaches HTML and PDF.
+- Examples: B4J server (headless PNG/SVG), B4J desktop (JavaFX window) and
+  B4A (Activity showing the generated PNG).
+- `tools/ci.ps1` runs the main suite, the Repot bridge, both B4J examples, the
+  B4A library, the B4A example and packaging as one gate.
+- Public API (`docs/api.md`) and platform/format compatibility
+  (`docs/compatibility.md`) reference docs.
 
 ### Notes
 
 - PNG and SVG backends are implemented. SVG is the deterministic reference
   output; PNG is the placement artifact.
 - The B4A PNG backend is compile-verified; emulator smoke is still pending.
+  0.9.0 is a release candidate: v1.0 requires that run and flipping the
+  metrics default to platform text.
 - The Repot bridge test needs `Repot.b4xlib` and PDFBox installed; it is a
   separate gate (`tools/test-repot.ps1`).
+- Charts are not included in DOCX/ODT/XLSX/ODS exports; those exporters are
+  built from the data model, not page operations.
 - `ChartaChart` defaults to stub metrics for reproducible output; set
   `Chart.Metrics.UseStub = False` for platform-accurate text.
 - Scenes are internal; the JSON scene writer is not part of v0.1.

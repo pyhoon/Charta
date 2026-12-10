@@ -68,6 +68,19 @@ expected/scene.svg        exact golden, LF endings
 3. Inspect `fixtures/<name>/expected/scene.svg` in a browser or editor.
 4. Run `.\tools\test.ps1` again and confirm `errors=0`.
 
+## CI
+
+`tools/ci.ps1` runs every gate:
+
+1. `tools/test.ps1` — units, PNG and SVG goldens (140 checks)
+2. `tools/test-repot.ps1` — Repot bridge fixture (11 checks)
+3. `examples/b4j-server` and `examples/b4j-desktop` builds
+4. `source/B4A` build
+5. `examples/b4a` build
+6. `tools/package-b4xlib.ps1`
+
+Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`.
+
 ## Repot bridge
 
 `tools/test-repot.ps1` runs a separate end-to-end gate:

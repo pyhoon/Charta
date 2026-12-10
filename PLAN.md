@@ -1,8 +1,8 @@
 # Charta — a headless-first charting library for B4X
 
-Status: **planning; M0-M6 complete (2026-12-10).** This document is the
-plan of record for a standalone charting library that complements Repot
-without becoming part of its engine.
+Status: **planning; M0-M7 complete, 0.9.0 release candidate (2026-12-10).**
+This document is the plan of record for a standalone charting library that
+complements Repot without becoming part of its engine.
 
 - Repository: `C:\Projects\Charta` (sibling of `Repot` and `RepotDesigner`)
 - Library package: `Charta.b4xlib`
@@ -336,25 +336,28 @@ Estimates assume one developer with agent assistance, planning ranges only.
 | M4 | Pure-B4X SVG backend with fixed precision and stable ordering | 1 week |
 | M5 | Stub metrics provider, fixtures, SVG goldens, PNG checks, CI script | 1 week |
 | M6 | Repot Level-1 bridge + one end-to-end fixture; Level-2 spike behind a flag | 1 week |
-| M7 | Docs (architecture, API, fidelity), examples (B4J desktop, B4J server, B4A), packaging, v1.0 | 1 week |
+| M7 | Docs (API, compatibility, testing), examples (B4J desktop, B4J server, B4A), CI, packaging; 0.9.0 RC. v1.0 is gated on the B4A emulator smoke run | done |
 
 Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
 differentiator and the cheapest golden format.
 
-**Progress (2026-12-10):** M0–M6 are complete. The deterministic core, the
-chart builder (line, bar, stacked bar, horizontal bar, pie, donut; axes,
-ticks, title, legend), the PNG backends (B4J Java2D headless, B4A Android
-Canvas), the pure-B4X SVG backend, the fixture/golden harness and the Level-1
-Repot bridge compile on B4J and B4A. The main suite passes 140 checks; the
-bridge fixture passes 11 checks, including HTML and PDF export. Coverage
-includes PNG signature/dimensions at 72/144/300 DPI, deterministic SVG
-output, seven SVG goldens, three validation fixtures and a real `.repot`
-template whose image element points at a generated chart.
-`dist\Charta.b4xlib` is packaged. Platform text measurement is implemented
-(AWT on B4J, Paint on B4A) but the chart builder still defaults to the
-deterministic stub; flip that default after the B4A emulator smoke run. Next:
-M7 (docs, examples, packaging and the 1.0 release gate).
+**Progress (2026-12-10):** M0–M7 are complete; the repository is at
+**0.9.0 release candidate**. The deterministic core, the chart builder, the
+PNG backends, the pure-B4X SVG backend, the fixture/golden harness, the
+Level-1 Repot bridge, three examples and the CI driver are in place. The main
+suite passes 140 checks, the bridge 11, and `tools/ci.ps1` passes every gate
+including the B4J examples, B4A library and B4A example builds.
+
+The v1.0 gate has two remaining items:
+
+1. Run the B4A example on an emulator/device and verify the generated PNG
+   (no emulator is attached in this environment).
+2. Flip the chart builder's `Metrics.UseStub` default to platform text once
+   that run confirms the B4A density adjustment.
+
+Until then the release stays at 0.9.0 and the B4A PNG backend is marked
+compile-verified, not runtime-verified.
 
 Post-1.0, demand-gated: candle, waterfall, radar, bubble, Gantt (learn from
 `xGantt`), interactive UI wrapper (xChart snapshots), Chart.js HTML adapter,

@@ -1,0 +1,106 @@
+Build1=Default,b4a.example
+FileGroup1=Default Group
+Group=Default Group
+Library1=core
+Library2=json
+Library3=javaobject
+Library4=ime
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~'End of default text.~\n~
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=|relative|..\..\source\ChartaTextMetrics
+Module13=|relative|..\..\source\ChartaTickSet
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaUnits
+Module16=|relative|..\..\source\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=4
+NumberOfModules=16
+Version=14.2
+@EndOfDesignText@
+#Region Project Attributes
+	#ApplicationLabel: Charta Example
+	#VersionCode: 1
+	#VersionName: 0.9
+	#SupportedOrientations: unspecified
+	#EdgeToEdgeOldDevices: True
+#End Region
+#Region Project Copyright
+#LibraryName: ChartaExample
+#LibraryAuthor: pyhoon
+#LibraryVersion: 0.9
+#End Region
+#Region Activity Attributes
+	#FullScreen: False
+	#IncludeTitle: True
+#End Region
+
+Sub Process_Globals
+
+End Sub
+
+Sub Globals
+	Private iv As ImageView
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "pie"
+	c.Width = 380
+	c.Height = 260
+	c.Title = "Market share"
+	c.ValueFormat = "#,##0"
+	c.Metrics.UseStub = False
+
+	Dim cats As List
+	cats.Initialize
+	cats.Add("North")
+	cats.Add("South")
+	cats.Add("East")
+	cats.Add("West")
+
+	Dim vals As List
+	vals.Initialize
+	vals.Add(35)
+	vals.Add(25)
+	vals.Add(22)
+	vals.Add(18)
+
+	c.SetCategories(cats)
+	c.AddSeries("Share", vals)
+
+	Dim sc As ChartaScene = c.Build
+	If c.Errors.HasErrors Then
+		For Each d As ChartaDiagnostic In c.Errors.Items
+			Log(d.Code & ": " & d.Message)
+		Next
+		Return
+	End If
+
+	If ChartaPng.RenderToFile(sc, 144, File.DirInternal, "chart.png") = False Then
+		Log("PNG export failed")
+		Return
+	End If
+
+	iv.Initialize("")
+	Activity.AddView(iv, 10dip, 10dip, 100%x - 20dip, 100%y - 20dip)
+	iv.Bitmap = LoadBitmap(File.DirInternal, "chart.png")
+End Sub
+
+Sub Activity_Resume
+
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+
+End Sub
