@@ -6,6 +6,7 @@
 - [Developer guide](docs/dev-guide.md)
 - [Testing](docs/testing.md)
 - **Examples**
+- [Chart gallery](docs/gallery.md)
 - [Examples overview](examples/README.md)
 - [B4J server](examples/b4j-server/README.md)
 - [B4J desktop](examples/b4j-desktop/README.md)

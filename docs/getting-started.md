@@ -107,6 +107,7 @@ on the machine cannot change output.
 
 ## Next
 
+- [Chart gallery](gallery.md)
 - [API reference](api.md)
 - [Platform and format compatibility](compatibility.md)
 - [Developer guide](dev-guide.md)

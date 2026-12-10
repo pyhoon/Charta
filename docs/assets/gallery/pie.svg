@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="520" height="280" viewBox="0 0 520 280" data-charta-scene="1">
+<rect x="0" y="0" width="520" height="280" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">Market share</text>
+<path d="M 260 139 L 260 46.01 A 92.99 92.99 0 0 1 335.23 193.66 Z" fill="#1f4e79" stroke="#ffffff" stroke-width="1"/>
+<path d="M 260 139 L 335.23 193.66 A 92.99 92.99 0 0 1 205.34 214.23 Z" fill="#c55a11" stroke="#ffffff" stroke-width="1"/>
+<path d="M 260 139 L 205.34 214.23 A 92.99 92.99 0 0 1 175.86 99.41 Z" fill="#548235" stroke="#ffffff" stroke-width="1"/>
+<path d="M 260 139 L 175.86 99.41 A 92.99 92.99 0 0 1 260 46.01 Z" fill="#7030a0" stroke="#ffffff" stroke-width="1"/>
+<rect x="12" y="253.4" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">North</text>
+<rect x="53" y="253.4" width="8" height="8" fill="#c55a11"/>
+<text x="65" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">South</text>
+<rect x="94" y="253.4" width="8" height="8" fill="#548235"/>
+<text x="106" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">East</text>
+<rect x="131" y="253.4" width="8" height="8" fill="#7030a0"/>
+<text x="143" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">West</text>
+</svg>

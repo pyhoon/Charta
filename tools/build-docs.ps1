@@ -46,6 +46,12 @@ foreach ($file in @('README.md', 'PLAN.md', 'CHANGELOG.md', 'RELEASE.md', 'LICEN
 $docs = Join-Path $root 'docs'
 if (-not (Test-Path $docs)) { throw "Missing docs folder" }
 Copy-Item $docs (Join-Path $OutDir 'docs') -Recurse -Force
+# Docsify routes keep the site root as the document base. Mirror assets at the
+# root so relative image paths work both on GitHub (docs/...) and in Docsify.
+$assets = Join-Path $root 'docs/assets'
+if (Test-Path $assets) {
+    Copy-Item $assets (Join-Path $OutDir 'assets') -Recurse -Force
+}
 
 # Example overview and per-example READMEs.
 Copy-Required 'examples/README.md'
@@ -65,9 +71,17 @@ foreach ($file in @('index.html', '_sidebar.md', '_404.md', 'custom.css', 'favic
 }
 
 # Required outputs.
-foreach ($file in @('index.html', '_sidebar.md', '_404.md', 'README.md', 'docs/api.md', 'examples/README.md', '.nojekyll', 'CONTRIBUTING.md', 'logo.svg')) {
+foreach ($file in @('index.html', '_sidebar.md', '_404.md', 'README.md', 'docs/api.md', 'docs/gallery.md', 'examples/README.md', '.nojekyll', 'CONTRIBUTING.md', 'logo.svg')) {
     if (-not (Test-Path (Join-Path $OutDir $file))) {
         throw "Docs build did not produce $file"
+    }
+}
+foreach ($image in @('line.svg', 'bar.svg', 'stackedbar.svg', 'hbar.svg', 'pie.svg', 'donut.svg')) {
+    if (-not (Test-Path (Join-Path $OutDir "docs/assets/gallery/$image"))) {
+        throw "Docs build did not produce docs/assets/gallery/$image"
+    }
+    if (-not (Test-Path (Join-Path $OutDir "assets/gallery/$image"))) {
+        throw "Docs build did not produce assets/gallery/$image"
     }
 }
 

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="520" height="280" viewBox="0 0 520 280" data-charta-scene="1">
+<rect x="0" y="0" width="520" height="280" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">Regional sales</text>
+<rect x="47" y="29.6" width="461" height="200.2" fill="#ffffff"/>
+<line x1="47" y1="29.6" x2="47" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="45" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">0</text>
+<line x1="47" y1="229.8" x2="47" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="139.2" y1="29.6" x2="139.2" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="133.2" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">200</text>
+<line x1="139.2" y1="229.8" x2="139.2" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="231.4" y1="29.6" x2="231.4" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="225.4" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">400</text>
+<line x1="231.4" y1="229.8" x2="231.4" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="323.6" y1="29.6" x2="323.6" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="317.6" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">600</text>
+<line x1="323.6" y1="229.8" x2="323.6" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="415.8" y1="29.6" x2="415.8" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="409.8" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">800</text>
+<line x1="415.8" y1="229.8" x2="415.8" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="508" y1="29.6" x2="508" y2="229.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="499" y="241.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">1,000</text>
+<line x1="508" y1="229.8" x2="508" y2="232.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="47" y1="229.8" x2="508" y2="229.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="47" y1="29.6" x2="47" y2="229.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="44" y1="62.97" x2="47" y2="62.97" stroke="#666666" stroke-width="0.5"/>
+<text x="22" y="64.57" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Alpha</text>
+<line x1="44" y1="129.7" x2="47" y2="129.7" stroke="#666666" stroke-width="0.5"/>
+<text x="26" y="131.3" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Beta</text>
+<line x1="44" y1="196.43" x2="47" y2="196.43" stroke="#666666" stroke-width="0.5"/>
+<text x="15" y="198.03" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Gamma</text>
+<rect x="47" y="40.11" width="378.02" height="22.36" fill="#1f4e79"/>
+<rect x="47" y="63.47" width="322.7" height="22.36" fill="#c55a11"/>
+<rect x="47" y="106.84" width="295.04" height="22.36" fill="#1f4e79"/>
+<rect x="47" y="130.2" width="318.09" height="22.36" fill="#c55a11"/>
+<rect x="47" y="173.58" width="235.11" height="22.36" fill="#1f4e79"/>
+<rect x="47" y="196.93" width="198.23" height="22.36" fill="#c55a11"/>
+<rect x="12" y="253.4" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">This year</text>
+<rect x="65" y="253.4" width="8" height="8" fill="#c55a11"/>
+<text x="77" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Last year</text>
+</svg>

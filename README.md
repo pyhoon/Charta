@@ -118,6 +118,7 @@ See [examples/README.md](examples/README.md).
 |-------|----------|
 | [Documentation site](https://pyhoon.github.io/Charta/) | Searchable Docsify site |
 | [Getting started](docs/getting-started.md) | Install, first chart on B4J/B4A, outputs, Repot |
+| [Chart gallery](docs/gallery.md) | Every chart type with SVG previews |
 | [API reference](docs/api.md) | `ChartaChart`, scene, backends, metrics, diagnostics |
 | [Compatibility](docs/compatibility.md) | Platform matrix, fidelity, dependencies, limits |
 | [Developer guide](docs/dev-guide.md) | Architecture, adding chart types/backends, testing, B4X gotchas |

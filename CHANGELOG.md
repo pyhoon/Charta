@@ -13,6 +13,8 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 - Per-example READMEs for the B4J server, B4J desktop and B4A examples.
 - README badges, SVG logo, Contributing/Support/Sponsor sections and
   `CONTRIBUTING.md`.
+- Chart gallery page (`docs/gallery.md`) with committed SVG previews for line,
+  bar, stacked bar, horizontal bar, pie and donut.
 
 ## 1.0.0 - 2026-12-10
 
