@@ -60,6 +60,9 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 - Cleanup: removed unused `ChartaSeries.LabelPattern`, `ChartaOp.Underline`
   and the unused `DrawLabelLeft` helper; dropped unused `json`/`xui` project
   libraries. Core manifests now depend on `JavaObject` only.
+- Removed the unused edge-to-edge/IME dependency from B4A projects; B4A-only
+  metrics and PNG members are wrapped in `#If B4A` so B4J builds are
+  warning-free. Removed redundant `.gitkeep` placeholders.
 
 ### Notes
 

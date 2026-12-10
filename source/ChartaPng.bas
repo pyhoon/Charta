@@ -23,7 +23,9 @@ Version=10.7
 'a time per process. The same restriction applies to the B4A temp file.
 
 Sub Process_Globals
+	#If B4A
 	Private Const TEMP_PNG As String = "charta_render_tmp.png"
+	#End If
 End Sub
 
 'Renders the scene to PNG bytes at an explicit DPI. Dpi <= 0 means 72.

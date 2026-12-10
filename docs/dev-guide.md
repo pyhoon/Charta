@@ -127,6 +127,11 @@ stub metrics, so goldens are font-independent.
   `GetDeviceLayoutValues.Scale` when drawing into a pixel bitmap.
 - `JavaObject.RunMethod` is type-strict: wrap floats in `Float` (for example
   `Paint.setTextSize`).
+- B4A `#EdgeToEdgeOldDevices: True` makes the generated Activity call
+  `IME.enableEdgeToEdge`; remove the attribute (and the `ime` library) if the
+  project does not need edge-to-edge.
+- `#If B4A` / `#If B4J` can wrap class fields and whole subs. Use it for
+  platform-only members so the other IDE does not warn about unused code.
 - The IDE/builder writes UTF-8 BOM and may reorder project module lines; that
   is normal and should be committed.
 - Project files are case-insensitive; library names are lowercase.

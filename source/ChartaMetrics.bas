@@ -27,7 +27,9 @@ Sub Class_Globals
 	Public LineSpacing As Double
 
 	'B4A Paint used for platform measurement; initialized lazily.
+	#If B4A
 	Private mPaint As JavaObject
+	#End If
 End Sub
 
 Public Sub Initialize
@@ -108,13 +110,13 @@ End Sub
 
 '---------------------------------------------------------------- private
 
+#If B4A
 Private Sub EnsureB4APaint
-	#If B4A
 	If mPaint.IsInitialized Then Return
 	mPaint.InitializeNewInstance("android.graphics.Paint", Null)
 	mPaint.RunMethod("setAntiAlias", Array(True))
-	#End If
 End Sub
+#End If
 
 #If B4A
 'Uses the Android sans-serif family; family names are not resolved on B4A.
