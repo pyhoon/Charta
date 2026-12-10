@@ -36,6 +36,7 @@ Public Sub Run
 	TestChartValidation
 	TestChartDeterminism
 	TestPngRender
+	TestSvgRender
 End Sub
 
 Public Sub SummaryText As String
@@ -475,4 +476,49 @@ Private Sub ByteVal (b As Byte) As Int
 	Dim v As Int = b
 	If v < 0 Then v = v + 256
 	Return v
+End Sub
+
+Private Sub TestSvgRender
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.Width = 400
+	c.Height = 240
+	c.Title = "Revenue & <Profit>"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 30))
+	c.AddSeries("B", Numbers(5, 15, 25))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "svg chart builds")
+
+	Dim svg As String = ChartaSvg.Render(sc)
+	Check(svg.StartsWith("<?xml"), "svg header")
+	Check(svg.IndexOf("<svg ") >= 0, "svg root")
+	Check(svg.IndexOf("viewBox=" & Chr(34) & "0 0 400 240" & Chr(34)) >= 0, "svg viewBox")
+	Check(svg.IndexOf("<rect ") >= 0, "svg rect")
+	Check(svg.IndexOf("<text ") >= 0, "svg text")
+	Check(svg.IndexOf("Revenue &amp; &lt;Profit&gt;") >= 0, "svg escapes")
+	Check(svg.IndexOf(Chr(13)) = -1, "svg LF only")
+	Check(svg.EndsWith("</svg>" & Chr(10)), "svg close")
+	Dim svg2 As String = ChartaSvg.Render(sc)
+	Check(svg = svg2, "svg deterministic")
+
+	Dim p As ChartaChart
+	p.Initialize
+	p.ChartType = "pie"
+	p.SetCategories(Cats3)
+	p.AddSeries("Share", Numbers(10, 20, 30))
+	Dim psc As ChartaScene = p.Build
+	Dim psvg As String = ChartaSvg.Render(psc)
+	Check(psvg.IndexOf("<path ") >= 0, "svg pie path")
+	Check(psvg.IndexOf(" A ") >= 0, "svg arc command")
+
+	Dim l As ChartaChart
+	l.Initialize
+	l.ChartType = "line"
+	l.SetCategories(Cats3)
+	l.AddSeries("A", Numbers(10, 20, 15))
+	Dim lsc As ChartaScene = l.Build
+	Dim lsvg As String = ChartaSvg.Render(lsc)
+	Check(lsvg.IndexOf("<polyline ") >= 0, "svg polyline")
 End Sub

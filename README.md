@@ -15,12 +15,12 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **M3 complete (PNG renderer).** The core compiles on B4J and B4A and
-passes 117 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
+Status: **M4 complete (PNG + SVG).** The core compiles on B4J and B4A and
+passes 130 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
 `tools/package-b4xlib.ps1`. Implemented: line, bar, stacked bar, horizontal
-bar, pie and donut with axes, ticks, title and legend, plus PNG output at an
-explicit DPI (B4J Java2D headless, B4A Android Canvas). SVG is M4. The B4A
-backend is compile-verified; emulator smoke is pending. See
+bar, pie and donut with axes, ticks, title and legend; PNG at an explicit DPI
+(B4J Java2D headless, B4A Android Canvas); and a pure-B4X deterministic SVG
+backend. The B4A backend is compile-verified; emulator smoke is pending. See
 [PLAN.md](PLAN.md) for architecture, milestones and scope, and
 [docs/decisions](docs/decisions/README.md) for the accepted identity
 (ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
@@ -52,6 +52,9 @@ End If
 ' 144 DPI PNG bytes, or write straight to a folder.
 File.WriteBytes(Dir, "chart.png", ChartaPng.Render(Scene, 144))
 ChartaPng.RenderToFile(Scene, 144, Dir, "chart.png")
+
+' Deterministic SVG, usable headless and in HTML reports.
+Dim Svg As String = ChartaSvg.Render(Scene)
 ```
 
 Then reference `chart.png` from a `.repot` template's `image` element, or use

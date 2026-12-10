@@ -28,11 +28,18 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   asserted at 72/144/300 DPI.
 - Platform text measurement: AWT on B4J, Android Paint on B4A, falling back
   to the deterministic stub when unavailable.
+- SVG backend (`ChartaSvg`): pure B4X, LF-only deterministic output with
+  fixed-precision numbers, XML escaping, polyline/polygon series, pie/donut
+  arc paths, text with explicit families and sizes. Runs headless everywhere.
 - Structured diagnostics collection (errors, warnings, stable codes).
-- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 117-check
+- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 130-check
   unit-test harness (`tools/test.ps1`).
 
 ### Notes
 
-- No renderer yet: the PNG and SVG backends arrive in M3/M4.
+- PNG and SVG backends are implemented. SVG is the deterministic reference
+  output; PNG is the placement artifact.
+- The B4A PNG backend is compile-verified; emulator smoke is still pending.
+- `ChartaChart` defaults to stub metrics for reproducible output; set
+  `Chart.Metrics.UseStub = False` for platform-accurate text.
 - Scenes are internal; the JSON scene writer is not part of v0.1.

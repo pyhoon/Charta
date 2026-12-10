@@ -20,9 +20,10 @@ Module13=|relative|..\..\source\ChartaVersion
 Module14=ChartaTests
 Module15=|relative|..\..\source\ChartaPng
 Module16=|relative|..\..\source\ChartaChart
+Module17=|relative|..\..\source\ChartaSvg
 NumberOfFiles=0
 NumberOfLibraries=3
-NumberOfModules=16
+NumberOfModules=17
 Version=10.7
 @EndOfDesignText@
 'Charta M1 test harness.
