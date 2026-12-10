@@ -45,9 +45,9 @@ the SVG output directly in an HTML report.
 
 ## Related projects
 
-- [Repot](../Repot) — the reporting engine this library is built to serve.
+- [Repot](https://github.com/pyhoon/Repot) — the reporting engine this library is built to serve.
 - `RepotDesigner` — the designer application (separate project).
 
 ## License
 
-MIT © 2026 pyhoon.
+MIT © 2026 Poon Yip Hoon (Aeric).
