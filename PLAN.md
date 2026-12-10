@@ -75,18 +75,21 @@ rather than compete with the existing products.
 
 ## 3. Scope and non-goals
 
-### 3.1 In scope (v1.0)
+### 3.1 Delivered in 1.0
 
-- A chart **specification model** (type, data, palette, axes, legend, title).
+- A code-first chart **specification** (`ChartaChart`): type, data, palette,
+  axes, legend, title. Fixtures use a JSON test spec; the library itself has no
+  JSON schema.
 - A deterministic **scene** (flat display list), analogous to Repot's render
   document, versioned from day one.
-- **Scales**: linear, logarithmic, category, and time. Tick selection on the
+- **Scales**: linear, logarithmic and category. Tick selection on the
   1 / 2 / 2.5 / 5 / 10 grid (the convention xChart and xGraph use).
-- **Chart types**: line, area, vertical bar, stacked bar, horizontal bar,
-  pie, donut, scatter, bubble. Later: candle, waterfall, radar, Gantt.
+- **Chart types**: line, grouped bar, stacked bar, horizontal bar, pie and
+  donut.
 - **Backends**: PNG (B4J via AWT Java2D; B4A via Canvas) and SVG (pure B4X
   string output, works headless everywhere).
-- **Text**: title, subtitle, axis labels, tick labels, legend, value labels.
+- **Text**: title, subtitle, axis labels, tick labels and legend. Value labels
+  and per-series label formats are deferred.
 - **Deterministic formatting**: explicit number formats, explicit palette,
   explicit fonts, explicit DPI, no locale or clock reads.
 - **Golden tests** from a text SVG scene, plus PNG structural checks.
@@ -98,6 +101,8 @@ rather than compete with the existing products.
 - Interactive charts (zoom, touch, hover, cursors). A separate optional UI
   module may wrap `xChart`/`xGraph` snapshots later.
 - Animations, transitions, gradients, 3D.
+- Area, scatter, bubble, candle, waterfall, radar, Gantt and a time scale
+  (demand-gated post-1.0).
 - Chart embedding in DOCX/ODT/XLSX/ODS output. Repot's Office exporters do
   not consume page ops; changing that is a Repot core decision, not Charta.
 - A visual chart designer.
@@ -327,16 +332,29 @@ for print quality.
 
 Estimates assume one developer with agent assistance, planning ranges only.
 
-| Milestone | Scope | Estimate |
-|-----------|-------|----------|
-| M0 | Repo skeleton, ADR 0001 (scope + scene v1), LICENSE owner, build/package scripts, name check | 1 week |
-| M1 | Units, scales (linear/log/category/time), ticks, number formats, spec model, diagnostics | 2 weeks |
-| M2 | Line, area, bar, stacked bar, horizontal bar, pie, donut, scatter; axes, ticks, legend, title | 2–3 weeks |
-| M3 | B4J AWT PNG backend; B4A Canvas PNG backend; explicit DPI; B4A smoke | 1–2 weeks |
-| M4 | Pure-B4X SVG backend with fixed precision and stable ordering | 1 week |
-| M5 | Stub metrics provider, fixtures, SVG goldens, PNG checks, CI script | 1 week |
-| M6 | Repot Level-1 bridge + one end-to-end fixture; Level-2 spike behind a flag | 1 week |
-| M7 | Docs (API, compatibility, testing), examples (B4J desktop, B4J server, B4A), CI, packaging; 1.0.0 with B4A runtime verification | done |
+| Milestone | Scope | Estimate | Status |
+|-----------|-------|----------|--------|
+| M0 | Repo skeleton, ADR 0001 (identity), ADR 0002 (scene v1), LICENSE, build/package scripts, name check | 1 week | done |
+| M1 | Units, linear/log/category scales, ticks, number formats, scene, diagnostics, stub metrics | 2 weeks | done |
+| M2 | Line, bar, stacked bar, horizontal bar, pie, donut; axes, ticks, legend, title | 2-3 weeks | done |
+| M3 | B4J AWT PNG backend; B4A Canvas PNG backend; explicit DPI; platform metrics | 1-2 weeks | done |
+| M4 | Pure-B4X SVG backend with fixed precision and stable ordering | 1 week | done |
+| M5 | Fixtures, exact SVG goldens, PNG checks, CI script | 1 week | done |
+| M6 | Repot Level-1 bridge + end-to-end `.repot` fixture | 1 week | done |
+| M7 | Docs (API, compatibility, testing), examples, developer guides, CI, packaging; 1.0.0 with B4A runtime verification | 1 week | done |
+
+### Milestone closeout (1.0.0)
+
+| Milestone | Evidence |
+|-----------|----------|
+| M0 | ADR 0001 identity, ADR 0002 scene v1, LICENSE, packaging script, CI-friendly repo |
+| M1 | Units, scales, ticks, formats, scene, diagnostics; covered by the 140-check main suite |
+| M2 | Six chart types, axes, ticks, legend and title; seven SVG fixtures |
+| M3 | PNG at 72/144/300 DPI on B4J; 39-check B4A smoke on emulator-5554 |
+| M4 | Deterministic SVG with XML escaping and exact goldens |
+| M5 | Fixture harness, `-WriteGolden`, three validation fixtures, CI driver |
+| M6 | Repot Level-1 bridge; 11-check HTML/PDF end-to-end fixture |
+| M7 | API/compatibility/testing docs, developer guides, four examples, release bundle, full CI |
 
 Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
@@ -344,7 +362,7 @@ differentiator and the cheapest golden format.
 
 **Progress (2026-12-10):** M0–M7 are complete and the repository is at
 **1.0.0**. The deterministic core, chart builder, PNG backends, pure-B4X SVG
-backend, fixture/golden harness, Level-1 Repot bridge, three examples and the
+backend, fixture/golden harness, Level-1 Repot bridge, four examples and the
 CI driver are in place.
 
 Verification:
@@ -378,18 +396,16 @@ B4i backend.
 | Name collision outside B4X | Publish as "Charta for B4X" and `charta-b4x`; rename to Octavo/Inkline before any non-B4X release (ADR 0001) |
 | Repot coupling | No reverse dependency: Repot must never reference Charta |
 
-## 10. Open questions
+## 10. Resolved questions
 
-1. Is headless B4J server chart generation a hard requirement for v1?
-   (Assumed **yes**; it drives the AWT and SVG backends.)
-2. Which chart types are must-have for the first public release? Draft:
-   line, bar, stacked bar, pie/donut.
-3. Is a chart required inside DOCX/XLSX exports, or is PDF/HTML enough?
-4. For Repot, is Level 1 (image resource) sufficient for v1, or is the
-   Level-2 op bridge expected?
-5. Copyright holder name for the MIT header.
-6. Publish under which GitHub account/organisation, and whether to keep the
-   repo private until v0.1.
+| Question | Resolution |
+|----------|------------|
+| Is headless B4J server generation required? | Yes. PNG uses AWT and SVG is pure B4X, both headless. |
+| Which chart types ship first? | Line, grouped bar, stacked bar, horizontal bar, pie, donut. Area, scatter, bubble and others are post-1.0. |
+| Are charts required in DOCX/XLSX? | No. Charts ship in PDF, HTML and print; Office exports consume the data model. |
+| Is Repot Level 1 enough? | Yes for 1.0. Level 2 (op bridge) and Level 3 (native chart op) remain future options. |
+| MIT copyright holder? | `pyhoon`. |
+| Where is it published? | `pyhoon/Charta`, released as 1.0.0 on 2026-12-10. |
 
 ## 11. References (prior art)
 
@@ -398,11 +414,11 @@ B4i backend.
 | [xChart](https://www.b4x.com/android/forum/threads/b4x-xui-xchart-class-and-b4xlib.91830/) | Chart-type coverage, 1/2/2.5/5/10 ticks, `Snapshot` pipeline | MIT repo (author Klaus) |
 | [xGraph](https://www.b4x.com/android/forum/threads/b4x-xui-xgraph-class-and-b4xlib.108764/) | Curve engine, `.bas` source, cursor/scale model | MIT repo |
 | [xGantt](https://www.b4x.com/android/forum/threads/b4x-xgantt-chart.145355/) | Timeline geometry (post-1.0) | MIT repo |
-| [3D Charts](https://www.b4x.com/android/forum/threads/b4x-xui-b4j-b4a-3d-charts-library.172332/) | Chart → printable artifact flow | No license stated; ideas only |
+| [3D Charts](https://www.b4x.com/android/forum/threads/b4x-xui-b4j-b4a-3d-charts-library.172332/) | Chart-to-printable-artifact flow | No license stated; ideas only |
 | ModernUI `MUChartKit` | Minimal pure-B4X canvas drawing | No license stated; ideas only |
 | [SithasoMPACharts](https://www.b4x.com/android/forum/threads/172242/) | 127-example feature checklist | DonationWare; MPAndroidChart Apache-2.0 |
 | [jCharts](https://www.b4x.com/b4j/help/jcharts.html) | Axis/label styling; `Snapshot` | JavaFX GPLv2+CE |
-| [JFreeChart wrapper](https://b4x.com/android/forum/threads/beta-jfreechart-wrapper-starting-with-one-charttype.125908/) | `dataset → plot → renderer → Graphics2D` separation | JFreeChart LGPL 2.1 |
+| [JFreeChart wrapper](https://b4x.com/android/forum/threads/beta-jfreechart-wrapper-starting-with-one-charttype.125908/) | `dataset -> plot -> renderer -> Graphics2D` separation | JFreeChart LGPL 2.1 |
 | [Chart.js in WebView](https://www.b4x.com/android/forum/threads/126878/) | HTML-report chart option | MIT |
 | [Pygal via PyBridge](https://www.b4x.com/android/forum/threads/pybridge-pygal-nice-charting-library.165711/) | Headless SVG precedent | LGPL-3.0 |
 

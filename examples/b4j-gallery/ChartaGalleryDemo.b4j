@@ -1,0 +1,236 @@
+AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=javaobject
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=|relative|..\..\source\ChartaTextMetrics
+Module13=|relative|..\..\source\ChartaTickSet
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaUnits
+Module16=|relative|..\..\source\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=2
+NumberOfModules=16
+Version=10.7
+@EndOfDesignText@
+'Gallery demo: renders every 1.0 chart type, writes PNG and SVG files and
+'builds a single self-contained gallery.html with inline SVG.
+'
+'Open Objects\gallery.html after running. No UI or JavaFX is required.
+
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+	Private Html As StringBuilder
+	Private Failures As Int
+End Sub
+
+Sub AppStart (Args() As String)
+	Html.Initialize
+	Html.Append("<!doctype html><html><head><meta charset='utf-8'><title>Charta gallery</title>")
+	Html.Append("<style>")
+	Html.Append("body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;color:#222;margin:0;padding:24px}")
+	Html.Append("h1{margin:0 0 4px;font-size:24px}.sub{color:#666;margin:0 0 22px}")
+	Html.Append(".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}")
+	Html.Append(".card{background:#fff;border:1px solid #e2e4e8;border-radius:10px;padding:16px}")
+	Html.Append(".card h2{font-size:15px;margin:0 0 8px}.card p{font-size:12px;color:#777;margin:8px 0 0}")
+	Html.Append("svg{width:100%;height:auto;display:block}")
+	Html.Append("</style></head><body>")
+	Html.Append("<h1>Charta gallery</h1>")
+	Html.Append("<p class='sub'>Six chart types rendered by examples/b4j-gallery. PNG and SVG files are written next to this page.</p>")
+	Html.Append("<div class='grid'>")
+
+	AddChart("line", "Monthly trend", S6("Jan", "Feb", "Mar", "Apr", "May", "Jun"), Names2("Direct", "Partner"), Values2(N6(120, 145, 132, 168, 190, 210), N6(80, 95, 110, 105, 130, 150)))
+	AddChart("bar", "Quarterly revenue", S4("Q1", "Q2", "Q3", "Q4"), Names2("North", "South"), Values2(N4(1200, 1450, 1600, 1800), N4(900, 1100, 1250, 1400)))
+	AddChart("stackedbar", "Cost structure", S4("Q1", "Q2", "Q3", "Q4"), Names3("Materials", "Labour", "Overhead"), Values3(N4(400, 420, 460, 500), N4(250, 270, 290, 310), N4(120, 130, 140, 150)))
+	AddChart("hbar", "Regional sales", S3("Alpha", "Beta", "Gamma"), Names2("This year", "Last year"), Values2(N3(820, 640, 510), N3(700, 690, 430)))
+	AddChart("pie", "Market share", S4("North", "South", "East", "West"), Names1("Share"), Values1(N4(35, 25, 22, 18)))
+	AddChart("donut", "Traffic sources", S4("Search", "Direct", "Social", "Referral"), Names1("Sessions"), Values1(N4(5400, 3100, 2100, 900)))
+
+	Html.Append("</div></body></html>")
+	File.WriteString(File.DirApp, "gallery.html", Html.ToString)
+
+	Log("Gallery: " & File.Combine(File.DirApp, "gallery.html"))
+	If Failures = 0 Then
+		Log("All charts rendered.")
+	Else
+		Log("Failures: " & Failures)
+	End If
+End Sub
+
+Private Sub AddChart (ChartType As String, Title As String, Cats As List, Names As List, Values As List)
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = ChartType
+	c.Width = 520
+	c.Height = 280
+	c.Title = Title
+	c.ValueFormat = "#,##0"
+	c.SetCategories(Cats)
+
+	Dim i As Int
+	For i = 0 To Names.Size - 1
+		Dim v As List = Values.Get(i)
+		c.AddSeries(Names.Get(i), v)
+	Next
+
+	Dim sc As ChartaScene = c.Build
+	If c.Errors.HasErrors Then
+		Failures = Failures + 1
+		Log("Chart failed: " & Title)
+		For Each d As ChartaDiagnostic In c.Errors.Items
+			Log("  " & d.Code & ": " & d.Message)
+		Next
+		Return
+	End If
+
+	Dim sName As String = Slug(Title)
+	ChartaPng.RenderToFile(sc, 144, File.DirApp, sName & ".png")
+	Dim svgFull As String = ChartaSvg.Render(sc)
+	File.WriteString(File.DirApp, sName & ".svg", svgFull)
+
+	Dim svgInline As String = svgFull
+	Dim nl As Int = svgInline.IndexOf(Chr(10))
+	If nl >= 0 Then svgInline = svgInline.SubString(nl + 1)
+
+	Html.Append("<section class='card'><h2>").Append(Esc(Title)).Append("</h2>")
+	Html.Append(svgInline)
+	Html.Append("<p>").Append(sName).Append(".png / ").Append(sName).Append(".svg</p></section>")
+End Sub
+
+'---------------------------------------------------------------- helpers
+
+Private Sub S3 (A As String, B As String, C As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	Return l
+End Sub
+
+Private Sub S4 (A As String, B As String, C As String, D As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	l.Add(D)
+	Return l
+End Sub
+
+Private Sub S6 (A As String, B As String, C As String, D As String, E As String, F As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	l.Add(D)
+	l.Add(E)
+	l.Add(F)
+	Return l
+End Sub
+
+Private Sub N3 (A As Double, B As Double, C As Double) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	Return l
+End Sub
+
+Private Sub N4 (A As Double, B As Double, C As Double, D As Double) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	l.Add(D)
+	Return l
+End Sub
+
+Private Sub N6 (A As Double, B As Double, C As Double, D As Double, E As Double, F As Double) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	l.Add(D)
+	l.Add(E)
+	l.Add(F)
+	Return l
+End Sub
+
+Private Sub Names1 (A As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	Return l
+End Sub
+
+Private Sub Names2 (A As String, B As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	Return l
+End Sub
+
+Private Sub Names3 (A As String, B As String, C As String) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	Return l
+End Sub
+
+Private Sub Values1 (A As List) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	Return l
+End Sub
+
+Private Sub Values2 (A As List, B As List) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	Return l
+End Sub
+
+Private Sub Values3 (A As List, B As List, C As List) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	Return l
+End Sub
+
+Private Sub Slug (Text As String) As String
+	Return Text.ToLowerCase.Replace(" ", "-")
+End Sub
+
+Private Sub Esc (Text As String) As String
+	Dim r As String = Text.Replace("&", "&amp;")
+	r = r.Replace("<", "&lt;")
+	r = r.Replace(">", "&gt;")
+	Return r
+End Sub

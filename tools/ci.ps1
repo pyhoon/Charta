@@ -3,7 +3,7 @@
 # Gates:
 #   1. Main suite              tools\test.ps1 (units, PNG, SVG goldens)
 #   2. Repot bridge suite      tools\test-repot.ps1
-#   3. B4J examples            examples\b4j-server, examples\b4j-desktop
+#   3. B4J examples            examples\b4j-server, b4j-desktop, b4j-gallery
 #   4. B4A library             source\B4A
 #   5. B4A example             examples\b4a
 #   6. B4A smoke build         tests\B4A
@@ -68,7 +68,7 @@ if (-not $SkipBridge) {
 
 #------------------------------------------------------------------- gate 3
 if (-not $SkipExamples) {
-    foreach ($example in @('b4j-server', 'b4j-desktop')) {
+    foreach ($example in @('b4j-server', 'b4j-desktop', 'b4j-gallery')) {
         Write-Host ""
         Write-Host "=== Example $example ===" -ForegroundColor Cyan
         Push-Location (Join-Path $root "examples\$example")

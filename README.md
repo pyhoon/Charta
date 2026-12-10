@@ -95,9 +95,22 @@ suite; `tools/ci.ps1 -RunEmulator` includes it. See
 |---------|-------|
 | [`examples/b4j-server`](examples/b4j-server) | Headless PNG and SVG generation |
 | [`examples/b4j-desktop`](examples/b4j-desktop) | A JavaFX window displaying a chart |
+| [`examples/b4j-gallery`](examples/b4j-gallery) | All six chart types in one HTML gallery |
 | [`examples/b4a`](examples/b4a) | An Activity displaying a chart |
 
 See [examples/README.md](examples/README.md).
+
+## Documentation
+
+| Guide | Contents |
+|-------|----------|
+| [Getting started](docs/getting-started.md) | Install, first chart on B4J/B4A, outputs, Repot |
+| [API reference](docs/api.md) | `ChartaChart`, scene, backends, metrics, diagnostics |
+| [Compatibility](docs/compatibility.md) | Platform matrix, fidelity, dependencies, limits |
+| [Developer guide](docs/dev-guide.md) | Architecture, adding chart types/backends, testing, B4X gotchas |
+| [Testing](docs/testing.md) | Fixtures, goldens, bridge and B4A device gates |
+| [Release notes 1.0.0](docs/release-notes-1.0.0.md) | What shipped |
+| [Plan](PLAN.md) / [Changelog](CHANGELOG.md) | Roadmap and history |
 
 ## Related projects
 

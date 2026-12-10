@@ -75,7 +75,7 @@ expected/scene.svg        exact golden, LF endings
 
 1. `tools/test.ps1` — units, PNG and SVG goldens (140 checks)
 2. `tools/test-repot.ps1` — Repot bridge fixture (11 checks)
-3. `examples/b4j-server` and `examples/b4j-desktop` builds
+3. `examples/b4j-server`, `examples/b4j-desktop` and `examples/b4j-gallery` builds
 4. `source/B4A` build
 5. `examples/b4a` build
 6. `tests/B4A` smoke build
