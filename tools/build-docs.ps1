@@ -81,6 +81,11 @@ foreach ($file in $markdown) {
         if ($target -match '^(https?:|mailto:|#)') { continue }
         $pathPart = $target.Split('#')[0]
         if ($pathPart.Length -eq 0) { continue }
+        if ($pathPart -notmatch '\.md$') {
+            $relative = [System.IO.Path]::GetRelativePath($OutDir, $file.FullName)
+            $failures.Add("$relative -> $target (Docsify only routes .md links)")
+            continue
+        }
         if ($pathPart.StartsWith('/')) {
             $resolved = Join-Path $OutDir $pathPart.TrimStart('/')
         } else {

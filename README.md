@@ -4,7 +4,7 @@ Version: 1.0.0
 [![B4X](https://img.shields.io/badge/B4X-B4J%20%7C%20B4A-2563EB?style=flat-square)](https://www.b4x.com/)
 [![Output](https://img.shields.io/badge/output-PNG%20%7C%20SVG-22B8EA?style=flat-square)](docs/api.md)
 [![Headless](https://img.shields.io/badge/headless-B4J%20server-2EA44F?style=flat-square)](docs/compatibility.md)
-[![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](https://github.com/pyhoon/Charta/blob/main/LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat-square)](CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-online-0E8FC0?style=flat-square)](https://pyhoon.github.io/Charta/)
 
@@ -161,4 +161,4 @@ If Charta saves you time, you can support ongoing development:
 
 ## License
 
-MIT — see [LICENSE](LICENSE). © 2026 Poon Yip Hoon (Aeric).
+MIT — see [LICENSE](https://github.com/pyhoon/Charta/blob/main/LICENSE). © 2026 Poon Yip Hoon (Aeric).
