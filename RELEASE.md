@@ -51,6 +51,8 @@ Charta-1.0.0/
   Charta.b4xlib
   README.md
   LICENSE
+  CONTRIBUTING.md
+  logo.svg
   CHANGELOG.md
   RELEASE.md
   PLAN.md
@@ -83,6 +85,20 @@ Create the GitHub release from `docs/release-notes-1.0.0.md` and attach:
 2. Open `examples\b4j-server`, confirm Charta resolves and the project builds.
 3. Run it; `chart.png` and `chart.svg` appear in `Objects`.
 4. Run `examples\b4a` on a device/emulator and confirm the chart renders.
+
+## Docs site
+
+The docs are a Docsify site built from `site/` plus the Markdown files in the
+repository. `.github/workflows/pages.yml` builds and deploys it to GitHub Pages
+on changes under `docs/`, `site/`, `examples/`, `README.md`, `PLAN.md`,
+`CHANGELOG.md` or `RELEASE.md`.
+
+```powershell
+.\tools\build-docs.ps1
+python -m http.server 8080 --directory _site
+```
+
+Enable **Settings → Pages → Source: GitHub Actions** once in the repository.
 
 ## Versioning policy
 

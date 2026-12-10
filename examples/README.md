@@ -7,10 +7,10 @@ install `dist\Charta.b4xlib` into the additional libraries folder and add
 
 | Example | Shows |
 |---------|-------|
-| `b4j-server` | Headless generation of `chart.png` and `chart.svg`; no UI, no JavaFX |
-| `b4j-desktop` | A JavaFX window displaying a generated chart |
-| `b4j-gallery` | All six chart types rendered into PNG, SVG and one `gallery.html` |
-| `b4a` | An Activity displaying a generated chart from `File.DirInternal` |
+| [`b4j-server`](b4j-server/README.md) | Headless generation of `chart.png` and `chart.svg`; no UI, no JavaFX |
+| [`b4j-desktop`](b4j-desktop/README.md) | A JavaFX window displaying a generated chart |
+| [`b4j-gallery`](b4j-gallery/README.md) | All six chart types rendered into PNG, SVG and one `gallery.html` |
+| [`b4a`](b4a/README.md) | An Activity displaying a generated chart from `File.DirInternal` |
 
 Build gates (also run by `tools\ci.ps1`):
 

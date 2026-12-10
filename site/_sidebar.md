@@ -1,0 +1,21 @@
+- [Home](README.md)
+- **Guides**
+- [Getting started](docs/getting-started.md)
+- [API reference](docs/api.md)
+- [Compatibility](docs/compatibility.md)
+- [Developer guide](docs/dev-guide.md)
+- [Testing](docs/testing.md)
+- **Examples**
+- [Examples overview](examples/README.md)
+- [B4J server](examples/b4j-server/README.md)
+- [B4J desktop](examples/b4j-desktop/README.md)
+- [B4J gallery](examples/b4j-gallery/README.md)
+- [B4A](examples/b4a/README.md)
+- **Project**
+- [Release notes 1.0.0](docs/release-notes-1.0.0.md)
+- [Release process](RELEASE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Plan](PLAN.md)
+- [Changelog](CHANGELOG.md)
+- [Decisions](docs/decisions/README.md)
+- [GitHub repository](https://github.com/pyhoon/Charta)

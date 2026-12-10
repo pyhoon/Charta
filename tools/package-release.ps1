@@ -36,6 +36,8 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item $b4xlib (Join-Path $stage "Charta.b4xlib")
 Copy-Item (Join-Path $root "README.md") $stage
 Copy-Item (Join-Path $root "LICENSE") $stage
+Copy-Item (Join-Path $root "CONTRIBUTING.md") $stage
+Copy-Item (Join-Path $root "logo.svg") $stage
 Copy-Item (Join-Path $root "CHANGELOG.md") $stage
 Copy-Item (Join-Path $root "RELEASE.md") $stage
 Copy-Item (Join-Path $root "PLAN.md") $stage

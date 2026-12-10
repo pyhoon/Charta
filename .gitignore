@@ -13,6 +13,7 @@ AutoBackups/
 # Test/output artefacts
 tests/**/out/
 fixtures/**/actual/
+_site/
 *.png
 !docs/**/*.png
 !examples/**/*.png

@@ -3,6 +3,17 @@
 All notable changes to Charta are recorded here. The format follows
 Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 
+## Unreleased
+
+### Added
+
+- Docsify documentation site with a GitHub Pages deployment workflow
+  (`.github/workflows/pages.yml`), a local builder with Markdown link checking
+  (`tools/build-docs.ps1`) and a CI docs gate.
+- Per-example READMEs for the B4J server, B4J desktop and B4A examples.
+- README badges, SVG logo, Contributing/Support/Sponsor sections and
+  `CONTRIBUTING.md`.
+
 ## 1.0.0 - 2026-12-10
 
 ### Added

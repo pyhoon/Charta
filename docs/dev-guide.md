@@ -14,6 +14,8 @@ fixtures/               spec.json + expected/scene.svg
 examples/               b4j-server, b4j-desktop, b4j-gallery, b4a
 tools/                  package, test, bridge, B4A runner, CI, release bundle
 docs/                   API, compatibility, testing, decisions, guides
+site/                   Docsify shell, sidebar, theme, favicon
+_site/                  built documentation site (git-ignored)
 ```
 
 ## Pipeline
@@ -111,6 +113,8 @@ stub metrics, so goldens are font-independent.
   `dist/Charta.b4xlib` (source-only zip + manifest).
 - `tools/package-release.ps1` produces `dist/Charta-<version>.zip` with the
   library, source, examples and docs.
+- `tools/build-docs.ps1` builds the Docsify site into `_site/`, checks every
+  local Markdown link, and is deployed by `.github/workflows/pages.yml`.
 - Version lives in `ChartaVersion`, both project files, the package manifest
   and the B4A app version. Keep them in step.
 

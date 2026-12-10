@@ -1,12 +1,24 @@
 # Charta
+Version: 1.0.0
+
+[![B4X](https://img.shields.io/badge/B4X-B4J%20%7C%20B4A-2563EB?style=flat-square)](https://www.b4x.com/)
+[![Output](https://img.shields.io/badge/output-PNG%20%7C%20SVG-22B8EA?style=flat-square)](docs/api.md)
+[![Headless](https://img.shields.io/badge/headless-B4J%20server-2EA44F?style=flat-square)](docs/compatibility.md)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![Docs](https://img.shields.io/badge/docs-online-0E8FC0?style=flat-square)](https://pyhoon.github.io/Charta/)
+
+📚 **[Full documentation](https://pyhoon.github.io/Charta/)** · [Getting started](https://pyhoon.github.io/Charta/#/docs/getting-started) · [API reference](https://pyhoon.github.io/Charta/#/docs/api) · [Compatibility](https://pyhoon.github.io/Charta/#/docs/compatibility) · [Developer guide](https://pyhoon.github.io/Charta/#/docs/dev-guide)
+
+<img src="logo.svg" width="420" alt="Charta logo" />
 
 A headless-first, deterministic charting library for B4X (B4J and B4A).
 
 Charta turns a chart specification and in-memory data into a versioned display
 list ("scene") and renders it to **PNG** (at an explicit DPI) or **SVG**. It
 runs on B4J desktop, headless on a B4J server, and on B4A, from one shared
-source. It is designed to complement [Repot](../Repot) reports without being
-part of the Repot engine.
+source. It is designed to complement [Repot](https://github.com/pyhoon/Repot)
+reports without being part of the Repot engine.
 
 - **Headless:** no Android view and no JavaFX window required (B4J uses AWT).
 - **Deterministic:** no ambient clock, locale, or screen DPI; SVG output is
@@ -93,10 +105,10 @@ suite; `tools/ci.ps1 -RunEmulator` includes it. See
 
 | Example | Shows |
 |---------|-------|
-| [`examples/b4j-server`](examples/b4j-server) | Headless PNG and SVG generation |
-| [`examples/b4j-desktop`](examples/b4j-desktop) | A JavaFX window displaying a chart |
-| [`examples/b4j-gallery`](examples/b4j-gallery) | All six chart types in one HTML gallery |
-| [`examples/b4a`](examples/b4a) | An Activity displaying a chart |
+| [`examples/b4j-server`](examples/b4j-server/README.md) | Headless PNG and SVG generation |
+| [`examples/b4j-desktop`](examples/b4j-desktop/README.md) | A JavaFX window displaying a chart |
+| [`examples/b4j-gallery`](examples/b4j-gallery/README.md) | All six chart types in one HTML gallery |
+| [`examples/b4a`](examples/b4a/README.md) | An Activity displaying a chart |
 
 See [examples/README.md](examples/README.md).
 
@@ -104,6 +116,7 @@ See [examples/README.md](examples/README.md).
 
 | Guide | Contents |
 |-------|----------|
+| [Documentation site](https://pyhoon.github.io/Charta/) | Searchable Docsify site |
 | [Getting started](docs/getting-started.md) | Install, first chart on B4J/B4A, outputs, Repot |
 | [API reference](docs/api.md) | `ChartaChart`, scene, backends, metrics, diagnostics |
 | [Compatibility](docs/compatibility.md) | Platform matrix, fidelity, dependencies, limits |
@@ -112,6 +125,35 @@ See [examples/README.md](examples/README.md).
 | [Release notes 1.0.0](docs/release-notes-1.0.0.md) | What shipped |
 | [Plan](PLAN.md) / [Changelog](CHANGELOG.md) | Roadmap and history |
 
+The Docsify site is built from `site/` plus these Markdown files and deployed
+by `.github/workflows/pages.yml`. To preview it locally:
+
+```powershell
+.\tools\build-docs.ps1
+python -m http.server 8080 --directory _site
+# or: npx serve _site
+```
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before
+opening an issue or pull request. Scene changes need an ADR, regenerated
+goldens and a green `tools\ci.ps1 -RunEmulator` where a device is available.
+
+## Support
+
+- Read the [documentation](https://pyhoon.github.io/Charta/).
+- Report bugs in [GitHub Issues](https://github.com/pyhoon/Charta/issues).
+- Ask usage questions in an issue if the docs do not cover them.
+- Star the repository if you find it useful.
+
+## Sponsor
+
+If Charta saves you time, you can support ongoing development:
+
+[![PayPal](https://img.shields.io/badge/PayPal-donate-00457C?style=flat-square&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/aeric80)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/aeric80)
+
 ## Related projects
 
 - [Repot](https://github.com/pyhoon/Repot) — the reporting engine this library is built to serve.
@@ -119,4 +161,4 @@ See [examples/README.md](examples/README.md).
 
 ## License
 
-MIT © 2026 Poon Yip Hoon (Aeric).
+MIT — see [LICENSE](LICENSE). © 2026 Poon Yip Hoon (Aeric).

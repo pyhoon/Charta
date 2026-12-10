@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="Charta — headless charts for B4X">
+  <rect width="640" height="150" rx="22" fill="#1f4e79"/>
+  <g transform="translate(34,28)">
+    <rect x="0" y="56" width="16" height="38" rx="3" fill="#ffffff" opacity="0.95"/>
+    <rect x="26" y="36" width="16" height="58" rx="3" fill="#c55a11"/>
+    <rect x="52" y="14" width="16" height="80" rx="3" fill="#ffffff"/>
+    <line x1="-4" y1="96" x2="76" y2="96" stroke="#cfe0ee" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="128" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Charta</text>
+  <text x="131" y="111" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#cfe0ee">headless charts for B4X</text>
+</svg>

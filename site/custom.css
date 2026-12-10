@@ -1,0 +1,105 @@
+:root {
+  --theme-color: #1f4e79;
+  --base-font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --code-font-family: "Cascadia Code", Consolas, monospace;
+}
+
+body {
+  background: #f7f8fa;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e3e6ea;
+}
+
+.sidebar ul li a {
+  color: #2f3b48;
+}
+
+.sidebar ul li a:hover {
+  color: var(--theme-color);
+  text-decoration: none;
+}
+
+.app-name-link {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.content {
+  background: #f7f8fa;
+}
+
+.markdown-section {
+  max-width: 900px;
+  padding: 3rem 2.8rem 4rem;
+  background: #ffffff;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  margin-top: 2rem;
+  box-shadow: 0 10px 30px rgba(24, 39, 75, 0.05);
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3 {
+  color: #1d2a37;
+}
+
+.markdown-section h1 {
+  border-bottom: 2px solid var(--theme-color);
+  padding-bottom: 0.35rem;
+}
+
+.markdown-section table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-section th {
+  background: #f0f4f8;
+  text-align: left;
+}
+
+.markdown-section th,
+.markdown-section td {
+  border: 1px solid #dfe4ea;
+  padding: 8px 10px;
+}
+
+.markdown-section code {
+  background: #f0f3f6;
+  border-radius: 4px;
+}
+
+.markdown-section pre {
+  background: #1e2732;
+  border-radius: 8px;
+}
+
+.markdown-section pre > code {
+  background: transparent;
+  color: #e6edf3;
+}
+
+.markdown-section blockquote {
+  border-left: 4px solid var(--theme-color);
+  background: #f4f8fb;
+  color: #44515f;
+}
+
+.markdown-section a {
+  color: #1f5f99;
+}
+
+@media screen and (max-width: 768px) {
+  .markdown-section {
+    padding: 1.6rem 1.2rem 3rem;
+    border: none;
+    border-radius: 0;
+    margin-top: 0;
+    box-shadow: none;
+  }
+}

@@ -8,7 +8,8 @@
 #   5. B4A example             examples\b4a
 #   6. B4A smoke build         tests\B4A
 #   7. B4A emulator smoke      tools\run-b4a-tests.ps1 (with -RunEmulator)
-#   8. Package                 dist\Charta.b4xlib
+#   8. Docs site build          tools\build-docs.ps1
+#   9. Package                 dist\Charta.b4xlib
 #
 # Exit code 0 only when every enabled gate passes.
 #
@@ -23,6 +24,7 @@ param(
     [switch]$SkipBridge,
     [switch]$SkipExamples,
     [switch]$SkipB4A,
+    [switch]$SkipDocs,
     [switch]$RunEmulator
 )
 
@@ -116,6 +118,19 @@ if (-not $SkipB4A) {
 }
 
 #------------------------------------------------------------------- gate 5
+if (-not $SkipDocs) {
+    Write-Host ""
+    Write-Host "=== Docs site build ===" -ForegroundColor Cyan
+    try {
+        & (Join-Path $PSScriptRoot 'build-docs.ps1')
+        Pass "docs site"
+    }
+    catch {
+        Fail "docs site: $_"
+    }
+}
+
+#------------------------------------------------------------------- package
 Write-Host ""
 Write-Host "=== Package ===" -ForegroundColor Cyan
 try {

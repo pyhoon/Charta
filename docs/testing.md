@@ -79,13 +79,25 @@ expected/scene.svg        exact golden, LF endings
 4. `source/B4A` build
 5. `examples/b4a` build
 6. `tests/B4A` smoke build
-7. `tools/package-b4xlib.ps1`
+7. `tools/build-docs.ps1` — Docsify site plus local Markdown link check
+8. `tools/package-b4xlib.ps1`
 
 With `-RunEmulator`, the connected device/emulator is used to install and run
 the B4A smoke suite (`tools/run-b4a-tests.ps1 -NoBuild`); it reports 39 checks
 on `emulator-5554`.
 
-Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`, `-RunEmulator`.
+Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`, `-SkipDocs`, `-RunEmulator`.
+
+## Documentation site
+
+`tools/build-docs.ps1` assembles `_site/` from `site/`, the root documents,
+`docs/` and the example READMEs, then fails if any local Markdown link is
+broken. GitHub Pages deploys `_site/` through `.github/workflows/pages.yml`.
+
+```powershell
+.\tools\build-docs.ps1
+python -m http.server 8080 --directory _site
+```
 
 ## Repot bridge
 
