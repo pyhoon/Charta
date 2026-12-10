@@ -20,6 +20,7 @@ Version=10.7
 'These are deliberately simple and stable, not typographically accurate.
 Sub Class_Globals
 	Public UseStub As Boolean
+	Public PlatformAvailable As Boolean
 	Public StubCharFactor As Double
 	Public StubSpaceFactor As Double
 	Public BoldFactor As Double
@@ -31,6 +32,7 @@ End Sub
 
 Public Sub Initialize
 	UseStub = True
+	PlatformAvailable = False
 	StubCharFactor = 0.55
 	StubSpaceFactor = 0.28
 	BoldFactor = 1.03
@@ -47,8 +49,11 @@ Public Sub MeasureLine (Text As String, Family As String, SizePt As Double, Bold
 	Try
 		Dim jo As JavaObject
 		jo.InitializeStatic("b4j.example.chartametrics")
-		Return jo.RunMethod("measure", Array(Text, Family, SizePt, Bold, Italic))
+		Dim w As Double = jo.RunMethod("measure", Array(Text, Family, SizePt, Bold, Italic))
+		PlatformAvailable = True
+		Return w
 	Catch
+		PlatformAvailable = False
 		Return StubWidth(Text, SizePt, Bold)
 	End Try
 	#Else If B4A
@@ -56,8 +61,11 @@ Public Sub MeasureLine (Text As String, Family As String, SizePt As Double, Bold
 		EnsureB4APaint
 		mPaint.RunMethod("setTextSize", Array(SizePt))
 		mPaint.RunMethod("setTypeface", Array(TypefaceForB4A(Bold, Italic)))
-		Return mPaint.RunMethod("measureText", Array(Text))
+		Dim w As Double = mPaint.RunMethod("measureText", Array(Text))
+		PlatformAvailable = True
+		Return w
 	Catch
+		PlatformAvailable = False
 		Return StubWidth(Text, SizePt, Bold)
 	End Try
 	#Else

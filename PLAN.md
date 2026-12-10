@@ -351,8 +351,11 @@ including the B4J examples, B4A library and B4A example builds.
 
 The v1.0 gate has two remaining items:
 
-1. Run the B4A example on an emulator/device and verify the generated PNG
-   (no emulator is attached in this environment).
+1. Run the B4A smoke suite on an emulator/device. The app and runner are
+   ready: `tests\B4A` builds and `tools\run-b4a-tests.ps1` installs, launches
+   and checks the `CHARTA_B4A` summary line. It asserts Canvas PNG dimensions
+   at 72/144 DPI and that Android Paint metrics are available. No emulator is
+   attached in this environment.
 2. Flip the chart builder's `Metrics.UseStub` default to platform text once
    that run confirms the B4A density adjustment.
 

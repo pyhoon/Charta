@@ -1,0 +1,80 @@
+Build1=Default,b4a.example
+FileGroup1=Default Group
+Group=Default Group
+Library1=core
+Library2=javaobject
+Library3=json
+Library4=ime
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~'End of default text.~\n~
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=|relative|..\..\source\ChartaTextMetrics
+Module13=|relative|..\..\source\ChartaTickSet
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaUnits
+Module16=|relative|..\..\source\ChartaVersion
+Module17=ChartaB4ATests
+NumberOfFiles=0
+NumberOfLibraries=4
+NumberOfModules=17
+Version=14.2
+@EndOfDesignText@
+#Region Project Attributes
+	#ApplicationLabel: Charta B4A Tests
+	#VersionCode: 1
+	#VersionName: 0.9
+	#SupportedOrientations: unspecified
+	#EdgeToEdgeOldDevices: True
+#End Region
+#Region Project Copyright
+#LibraryName: ChartaB4ATests
+#LibraryAuthor: pyhoon
+#LibraryVersion: 0.9
+#End Region
+#Region Activity Attributes
+	#FullScreen: False
+	#IncludeTitle: True
+#End Region
+
+Sub Process_Globals
+
+End Sub
+
+Sub Globals
+
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Dim t As ChartaB4ATests
+	t.Initialize
+	t.Run
+
+	Dim result As String
+	If t.Failures.Size = 0 Then
+		result = "PASS checks=" & t.Checks & " errors=0"
+	Else
+		result = "FAIL checks=" & t.Checks & " errors=" & t.Failures.Size
+	End If
+	File.WriteString(File.DirInternal, "charta-b4a-tests.txt", result & CRLF & t.SummaryText & CRLF)
+	Log("CHARTA_B4A " & result)
+	For Each f As String In t.Failures
+		Log("CHARTA_B4A FAIL " & f)
+	Next
+End Sub
+
+Sub Activity_Resume
+
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+
+End Sub

@@ -45,7 +45,11 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 - Examples: B4J server (headless PNG/SVG), B4J desktop (JavaFX window) and
   B4A (Activity showing the generated PNG).
 - `tools/ci.ps1` runs the main suite, the Repot bridge, both B4J examples, the
-  B4A library, the B4A example and packaging as one gate.
+  B4A library, the B4A example and packaging as one gate. `-RunEmulator` adds
+  the on-device B4A smoke suite.
+- B4A smoke app (`tests/B4A`) and runner (`tools/run-b4a-tests.ps1`): renders
+  PNGs on Android Canvas and asserts dimensions and Paint metrics. Ready to
+  run when a device/emulator is attached.
 - Public API (`docs/api.md`) and platform/format compatibility
   (`docs/compatibility.md`) reference docs.
 

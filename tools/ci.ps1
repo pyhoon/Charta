@@ -6,7 +6,9 @@
 #   3. B4J examples            examples\b4j-server, examples\b4j-desktop
 #   4. B4A library             source\B4A
 #   5. B4A example             examples\b4a
-#   6. Package                 dist\Charta.b4xlib
+#   6. B4A smoke build         tests\B4A
+#   7. B4A emulator smoke      tools\run-b4a-tests.ps1 (with -RunEmulator)
+#   8. Package                 dist\Charta.b4xlib
 #
 # Exit code 0 only when every enabled gate passes.
 #
@@ -20,7 +22,8 @@
 param(
     [switch]$SkipBridge,
     [switch]$SkipExamples,
-    [switch]$SkipB4A
+    [switch]$SkipB4A,
+    [switch]$RunEmulator
 )
 
 $ErrorActionPreference = "Continue"
@@ -94,6 +97,21 @@ if (-not $SkipB4A) {
         $code = $LASTEXITCODE
         Pop-Location
         if ($code -ne 0) { Fail "example b4a (exit $code)" } else { Pass "example b4a" }
+    }
+
+    Write-Host ""
+    Write-Host "=== B4A smoke build ===" -ForegroundColor Cyan
+    Push-Location (Join-Path $root 'tests\B4A')
+    & $b4aBuilder -task=Build -obfuscate=False
+    $code = $LASTEXITCODE
+    Pop-Location
+    if ($code -ne 0) { Fail "B4A smoke build (exit $code)" } else { Pass "B4A smoke build" }
+
+    if ($RunEmulator) {
+        Write-Host ""
+        Write-Host "=== B4A emulator smoke suite ===" -ForegroundColor Cyan
+        & (Join-Path $PSScriptRoot 'run-b4a-tests.ps1') -NoBuild
+        if ($LASTEXITCODE -ne 0) { Fail "B4A emulator suite (exit $LASTEXITCODE)" } else { Pass "B4A emulator suite" }
     }
 }
 

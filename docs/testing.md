@@ -77,9 +77,13 @@ expected/scene.svg        exact golden, LF endings
 3. `examples/b4j-server` and `examples/b4j-desktop` builds
 4. `source/B4A` build
 5. `examples/b4a` build
-6. `tools/package-b4xlib.ps1`
+6. `tests/B4A` smoke build
+7. `tools/package-b4xlib.ps1`
 
-Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`.
+With `-RunEmulator`, the connected device/emulator is used to install and run
+the B4A smoke suite (`tools/run-b4a-tests.ps1 -NoBuild`).
+
+Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`, `-RunEmulator`.
 
 ## Repot bridge
 
@@ -97,6 +101,27 @@ Requirements: `C:\B4X\Additional\B4X\Repot.b4xlib` and
 
 ## B4A
 
-The B4A library and test sources compile against Android 36. The B4A PNG
-backend is compile-verified; an emulator smoke run is still pending. SVG is
-pure B4X and is covered by the B4J golden suite.
+The B4A library and test sources compile against Android 36. The on-device
+smoke suite lives in `tests\B4A` and can be run when a device/emulator is
+attached:
+
+```powershell
+.\tools\run-b4a-tests.ps1
+.\tools\ci.ps1 -RunEmulator
+```
+
+The Activity logs `CHARTA_B4A PASS checks=N errors=0` (or `FAIL ...`). The
+runner builds, installs, launches `b4a.example/.main`, waits for that line in
+logcat and exits:
+
+| Exit | Meaning |
+|------|---------|
+| 0 | all checks passed |
+| 1 | one or more checks failed |
+| 2 | no summary line (crash or timeout) |
+| 3 | environment problem (builder, adb or device missing) |
+
+The suite proves that Android `Canvas` PNG rendering, `Paint` text metrics,
+PNG dimensions at 72/144 DPI and the pure-B4X SVG path actually run on the
+device. In this environment no emulator was attached, so the runner has not
+been executed yet; it exits 3 with a clear message until one is available.

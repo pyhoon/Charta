@@ -14,7 +14,7 @@ CI suite; B4A is compile-verified and awaits the emulator smoke run.
 | Repot bridge | Yes | Yes | Yes, into a writable folder |
 | UI example | `examples/b4j-desktop` | n/a | `examples/b4a` |
 | CI build | Yes | Yes | Yes |
-| Runtime verification | CI build | CI build | **pending emulator run** |
+| Runtime verification | CI build | CI build | Pending; runner provided (`tools\run-b4a-tests.ps1`) |
 
 No JavaFX, DOM or server request types are used in the core. The B4J PNG
 backend deliberately uses AWT so it works with `-Djava.awt.headless=true`.
@@ -76,7 +76,9 @@ provider and DPI.
 
 ## Known limitations in 0.9
 
-- B4A has not been run on an emulator/device in this repository yet.
+- B4A has not been run on an emulator/device in this repository yet. The
+  smoke app and runner are ready (`tests\B4A`, `tools\run-b4a-tests.ps1`) and
+  assert Canvas PNG dimensions plus Paint metrics once a device is attached.
 - AWT/Paint text metrics are opt-in; the chart builder still defaults to the
   stub for reproducible tests.
 - SVG does not embed fonts.

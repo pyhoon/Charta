@@ -89,8 +89,9 @@ template there first).
 SVG golden fixtures. `-WriteGolden` regenerates
 `fixtures/*/expected/scene.svg`. `tools/test-repot.ps1` runs the end-to-end
 Repot bridge fixture (requires `Repot.b4xlib` and PDFBox in the additional
-libraries folder). `tools/ci.ps1` runs every gate, including the examples and
-the B4A builds. See [docs/testing.md](docs/testing.md).
+libraries folder). `tools/run-b4a-tests.ps1` runs the on-device B4A smoke
+suite; `tools/ci.ps1 -RunEmulator` includes it. See
+[docs/testing.md](docs/testing.md).
 
 ## Examples
 
