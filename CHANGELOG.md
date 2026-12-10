@@ -3,7 +3,7 @@
 All notable changes to Charta are recorded here. The format follows
 Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 
-## 0.9.0 - release candidate
+## 1.0.0 - 2026-12-10
 
 ### Added
 
@@ -48,22 +48,29 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   B4A library, the B4A example and packaging as one gate. `-RunEmulator` adds
   the on-device B4A smoke suite.
 - B4A smoke app (`tests/B4A`) and runner (`tools/run-b4a-tests.ps1`): renders
-  PNGs on Android Canvas and asserts dimensions and Paint metrics. Ready to
-  run when a device/emulator is attached.
+  PNGs on Android Canvas and asserts dimensions and Paint metrics. Passes 39
+  checks on emulator-5554.
 - Public API (`docs/api.md`) and platform/format compatibility
   (`docs/compatibility.md`) reference docs.
+
+### Changed
+
+- `ChartaChart` now defaults to platform text metrics. The fixture builder
+  sets `Metrics.UseStub = True` explicitly so goldens stay font-independent.
+- Cleanup: removed unused `ChartaSeries.LabelPattern`, `ChartaOp.Underline`
+  and the unused `DrawLabelLeft` helper; dropped unused `json`/`xui` project
+  libraries. Core manifests now depend on `JavaObject` only.
 
 ### Notes
 
 - PNG and SVG backends are implemented. SVG is the deterministic reference
   output; PNG is the placement artifact.
-- The B4A PNG backend is compile-verified; emulator smoke is still pending.
-  0.9.0 is a release candidate: v1.0 requires that run and flipping the
-  metrics default to platform text.
+- B4J desktop, B4J server and B4A are runtime-verified for their declared
+  scope.
 - The Repot bridge test needs `Repot.b4xlib` and PDFBox installed; it is a
   separate gate (`tools/test-repot.ps1`).
 - Charts are not included in DOCX/ODT/XLSX/ODS exports; those exporters are
   built from the data model, not page operations.
-- `ChartaChart` defaults to stub metrics for reproducible output; set
-  `Chart.Metrics.UseStub = False` for platform-accurate text.
-- Scenes are internal; the JSON scene writer is not part of v0.1.
+- Tests and fixtures use the deterministic stub metrics; applications use
+  platform metrics unless they opt into the stub.
+- Scenes are internal; the JSON scene writer is not part of 1.0.

@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Core
 ModulesStructureVersion=1
 Type=Class
@@ -10,15 +10,12 @@ Sub Class_Globals
 	Public Name As String
 	Public Colour As String
 	Public Values As List
-	'Optional per-series value format; empty uses the chart default.
-	Public LabelPattern As String
 End Sub
 
 Public Sub Initialize (Name1 As String, Colour1 As String)
 	Name = Name1
 	Colour = Colour1
 	Values.Initialize
-	LabelPattern = ""
 End Sub
 
 Public Sub AddValue (Value As Double)

@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Core
 ModulesStructureVersion=1
 Type=Code
@@ -12,7 +12,7 @@ Sub Process_Globals
 End Sub
 
 Public Sub LibraryVersion As String
-	Return "0.9.0"
+	Return "1.0.0"
 End Sub
 
 Public Sub SceneVersion As Int

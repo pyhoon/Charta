@@ -93,7 +93,6 @@ Private Sub RunBridge
 	c.Height = 200
 	c.Title = "Quarterly revenue"
 	c.ValueFormat = "#,##0"
-	c.Metrics.UseStub = False
 	c.SetCategories(cats)
 	c.AddSeries("Revenue", vals)
 

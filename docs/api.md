@@ -1,4 +1,4 @@
-# Charta API (0.9)
+# Charta API (1.0)
 
 All public modules use the `Charta*` prefix. Geometry is in points
 (1/72 inch); raster DPI is always explicit.
@@ -46,8 +46,8 @@ Build fails as a whole: check `Chart.Errors.HasErrors` before rendering.
 
 ## Series
 
-`ChartaSeries` carries `Name`, `Colour`, `Values`, and an optional
-`LabelPattern`. `AddValue`/`AddValues` append data.
+`ChartaSeries` carries `Name`, `Colour` and `Values`. `AddValue`/`AddValues`
+append data.
 
 ## Scene
 
@@ -106,12 +106,13 @@ installed fonts.
 
 | Member | Meaning |
 |--------|---------|
-| `UseStub` | True uses fixed advances; `ChartaChart` defaults to True |
+| `UseStub` | True uses fixed advances for goldens; `ChartaChart` defaults to platform text (`False`) |
 | `MeasureLine` | Single-line advance in points |
 | `MeasureBlock` | Wrapping, line widths, ascent/descent and nominal line height |
 | `LineHeight` | `SizePt * LineSpacing` (nominal, not platform leading) |
 
-Set `Chart.Metrics.UseStub = False` for platform-accurate text in applications.
+Applications get platform-accurate text by default. Set
+`Chart.Metrics.UseStub = True` only for deterministic tests and goldens.
 B4J measures with AWT, B4A with Android `Paint`; both fall back to the stub if
 measurement is unavailable.
 

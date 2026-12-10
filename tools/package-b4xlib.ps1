@@ -49,9 +49,9 @@ Get-ChildItem -Path $src -Filter "*.bas" -File |
 
 # Manifest (provisional).
 $manifest = @"
-Version=0.9
-B4J.DependsOn=Json, JavaObject
-B4A.DependsOn=Json, JavaObject, XUI
+Version=1.0
+B4J.DependsOn=JavaObject
+B4A.DependsOn=JavaObject
 "@
 Set-Content -Path (Join-Path $stage "manifest.txt") -Value $manifest -NoNewline
 

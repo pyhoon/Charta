@@ -15,15 +15,13 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **0.9.0 release candidate (M7 complete).** The core compiles on B4J
-and B4A; the main suite passes 140 checks and the Repot bridge passes 11.
-`tools/ci.ps1` runs every gate: main suite, bridge, B4J server/desktop
-examples, B4A library, B4A example and packaging. `dist\Charta.b4xlib` is
-built by `tools/package-b4xlib.ps1`. The B4A backend is compile-verified and
-awaits the emulator smoke run. 1.0 is gated on that run and on flipping the
-chart builder's metrics default to platform text. See [PLAN.md](PLAN.md),
-[docs/api.md](docs/api.md) and [docs/compatibility.md](docs/compatibility.md).
-Nothing is published yet.
+Status: **1.0.0 released.** The core compiles on B4J and B4A. The main suite
+passes 140 checks, the Repot bridge 11, and the on-device B4A smoke suite 39
+on emulator-5554. `tools/ci.ps1` runs every gate; `-RunEmulator` includes the
+device run. `dist\Charta.b4xlib` is built by `tools/package-b4xlib.ps1`. B4J
+desktop, B4J server and B4A are runtime-verified for their declared scope.
+See [PLAN.md](PLAN.md), [docs/api.md](docs/api.md) and
+[docs/compatibility.md](docs/compatibility.md).
 
 The name is always qualified as **"Charta for B4X"**; the bare name is used by
 several unrelated chart and PDF products outside the B4X ecosystem.
@@ -41,9 +39,7 @@ Chart.ValueFormat = "#,##0"
 Chart.SetCategories(Months)
 Chart.AddSeries("Revenue", Revenue)
 
-' Platform-accurate text; leave the default stub for reproducible tests.
-Chart.Metrics.UseStub = False
-
+' Text metrics default to platform measurement; tests set UseStub for goldens.
 Dim Scene As ChartaScene = Chart.Build
 If Chart.Errors.HasErrors Then
     ' inspect Chart.Errors.Items

@@ -1,7 +1,7 @@
 # Platform and format compatibility
 
-Status: **0.9.0 release candidate.** B4J desktop/server are verified by the
-CI suite; B4A is compile-verified and awaits the emulator smoke run.
+Status: **1.0.0 released.** B4J desktop/server and B4A are runtime-verified
+by the CI suite and the on-device smoke suite.
 
 ## Platform matrix
 
@@ -14,7 +14,7 @@ CI suite; B4A is compile-verified and awaits the emulator smoke run.
 | Repot bridge | Yes | Yes | Yes, into a writable folder |
 | UI example | `examples/b4j-desktop` | n/a | `examples/b4a` |
 | CI build | Yes | Yes | Yes |
-| Runtime verification | CI build | CI build | Pending; runner provided (`tools\run-b4a-tests.ps1`) |
+| Runtime verification | CI build | CI build | Verified: 39 checks on emulator-5554 |
 
 No JavaFX, DOM or server request types are used in the core. The B4J PNG
 backend deliberately uses AWT so it works with `-Djava.awt.headless=true`.
@@ -28,7 +28,8 @@ backend deliberately uses AWT so it works with `-Djava.awt.headless=true`.
   with the JVM's AWT fonts.
 - B4A: `Bitmap.InitializeMutable` plus `Canvas.Initialize2`; text size is
   divided by the device density because Canvas applies density scaling itself.
-  This adjustment is provisional until the emulator smoke run.
+  This adjustment is verified by the on-device smoke suite for the Canvas path,
+  PNG dimensions and Paint metrics; visual density remains a tolerance.
 - B4A writes through a temporary file in `File.DirInternal`.
 
 ### SVG
@@ -74,13 +75,12 @@ The engine reads no clock, locale, environment, network or implicit DPI.
 Outputs vary only with declared inputs: data, chart configuration, metrics
 provider and DPI.
 
-## Known limitations in 0.9
+## Known limitations in 1.0
 
-- B4A has not been run on an emulator/device in this repository yet. The
-  smoke app and runner are ready (`tests\B4A`, `tools\run-b4a-tests.ps1`) and
-  assert Canvas PNG dimensions plus Paint metrics once a device is attached.
-- AWT/Paint text metrics are opt-in; the chart builder still defaults to the
-  stub for reproducible tests.
+- B4A visual density can differ from desktop at the same DPI; see the
+  tolerances above.
+- Platform text metrics are the default; tests and fixtures set the
+  deterministic stub explicitly.
 - SVG does not embed fonts.
 - PNG rendering is single-scene-at-a-time per process.
 - No interactive charts, animations, gradients, 3D, candles, waterfall,

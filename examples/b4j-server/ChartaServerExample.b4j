@@ -1,9 +1,8 @@
-﻿AppType=StandardJava
+AppType=StandardJava
 Build1=Default,b4j.example
 Group=Default Group
 Library1=jcore
-Library2=json
-Library3=javaobject
+Library2=javaobject
 Module1=|relative|..\..\source\ChartaChart
 Module10=|relative|..\..\source\ChartaSeries
 Module11=|relative|..\..\source\ChartaSvg
@@ -21,7 +20,7 @@ Module7=|relative|..\..\source\ChartaPng
 Module8=|relative|..\..\source\ChartaScale
 Module9=|relative|..\..\source\ChartaScene
 NumberOfFiles=0
-NumberOfLibraries=3
+NumberOfLibraries=2
 NumberOfModules=16
 Version=10.7
 @EndOfDesignText@
@@ -45,7 +44,6 @@ Sub AppStart (Args() As String)
 	c.Height = 320
 	c.Title = "Revenue by quarter"
 	c.ValueFormat = "#,##0"
-	c.Metrics.UseStub = False
 
 	Dim cats As List
 	cats.Initialize

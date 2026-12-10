@@ -1,8 +1,8 @@
 # Charta — a headless-first charting library for B4X
 
-Status: **planning; M0-M7 complete, 0.9.0 release candidate (2026-12-10).**
-This document is the plan of record for a standalone charting library that
-complements Repot without becoming part of its engine.
+Status: **1.0.0 released (2026-12-10).** This document is the plan of record
+for a standalone charting library that complements Repot without becoming
+part of its engine.
 
 - Repository: `C:\Projects\Charta` (sibling of `Repot` and `RepotDesigner`)
 - Library package: `Charta.b4xlib`
@@ -336,31 +336,31 @@ Estimates assume one developer with agent assistance, planning ranges only.
 | M4 | Pure-B4X SVG backend with fixed precision and stable ordering | 1 week |
 | M5 | Stub metrics provider, fixtures, SVG goldens, PNG checks, CI script | 1 week |
 | M6 | Repot Level-1 bridge + one end-to-end fixture; Level-2 spike behind a flag | 1 week |
-| M7 | Docs (API, compatibility, testing), examples (B4J desktop, B4J server, B4A), CI, packaging; 0.9.0 RC. v1.0 is gated on the B4A emulator smoke run | done |
+| M7 | Docs (API, compatibility, testing), examples (B4J desktop, B4J server, B4A), CI, packaging; 1.0.0 with B4A runtime verification | done |
 
 Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
 differentiator and the cheapest golden format.
 
-**Progress (2026-12-10):** M0–M7 are complete; the repository is at
-**0.9.0 release candidate**. The deterministic core, the chart builder, the
-PNG backends, the pure-B4X SVG backend, the fixture/golden harness, the
-Level-1 Repot bridge, three examples and the CI driver are in place. The main
-suite passes 140 checks, the bridge 11, and `tools/ci.ps1` passes every gate
-including the B4J examples, B4A library and B4A example builds.
+**Progress (2026-12-10):** M0–M7 are complete and the repository is at
+**1.0.0**. The deterministic core, chart builder, PNG backends, pure-B4X SVG
+backend, fixture/golden harness, Level-1 Repot bridge, three examples and the
+CI driver are in place.
 
-The v1.0 gate has two remaining items:
+Verification:
 
-1. Run the B4A smoke suite on an emulator/device. The app and runner are
-   ready: `tests\B4A` builds and `tools\run-b4a-tests.ps1` installs, launches
-   and checks the `CHARTA_B4A` summary line. It asserts Canvas PNG dimensions
-   at 72/144 DPI and that Android Paint metrics are available. No emulator is
-   attached in this environment.
-2. Flip the chart builder's `Metrics.UseStub` default to platform text once
-   that run confirms the B4A density adjustment.
+- Main suite: 140 checks, 0 errors.
+- Repot bridge: 11 checks, 0 errors, including HTML and PDF.
+- B4A on-device smoke suite: 39 checks, 0 errors on emulator-5554; confirms
+  Canvas PNG rendering, PNG dimensions at 72/144 DPI and Android Paint
+  metrics.
+- `tools/ci.ps1` passes every build gate.
 
-Until then the release stays at 0.9.0 and the B4A PNG backend is marked
-compile-verified, not runtime-verified.
+The chart builder now defaults to platform text metrics; the fixture builder
+pins the deterministic stub explicitly. The cleanup pass removed unused
+fields (`ChartaSeries.LabelPattern`, `ChartaOp.Underline`), an unused helper
+(`DrawLabelLeft`) and unused project libraries (`json`, `xui`). Core manifests
+depend on `JavaObject` only.
 
 Post-1.0, demand-gated: candle, waterfall, radar, bubble, Gantt (learn from
 `xGantt`), interactive UI wrapper (xChart snapshots), Chart.js HTML adapter,

@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Render
 ModulesStructureVersion=1
 Type=Class
@@ -39,7 +39,6 @@ Sub Class_Globals
 	Public FontSize As Double
 	Public Bold As Boolean
 	Public Italic As Boolean
-	Public Underline As Boolean
 	Public Align As String
 	Public Colour As String
 
@@ -67,7 +66,6 @@ Public Sub Initialize
 	FontSize = 0
 	Bold = False
 	Italic = False
-	Underline = False
 	Align = ""
 	Colour = ""
 	ResourcePath = ""

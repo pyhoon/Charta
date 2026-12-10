@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Layout
 ModulesStructureVersion=1
 Type=Class
@@ -59,7 +59,8 @@ Public Sub MeasureLine (Text As String, Family As String, SizePt As Double, Bold
 	#Else If B4A
 	Try
 		EnsureB4APaint
-		mPaint.RunMethod("setTextSize", Array(SizePt))
+		Dim sizeF As Float = SizePt
+		mPaint.RunMethod("setTextSize", Array(sizeF))
 		mPaint.RunMethod("setTypeface", Array(TypefaceForB4A(Bold, Italic)))
 		Dim w As Double = mPaint.RunMethod("measureText", Array(Text))
 		PlatformAvailable = True

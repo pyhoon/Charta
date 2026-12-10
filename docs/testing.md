@@ -53,9 +53,10 @@ expected/scene.svg        exact golden, LF endings
 
 ## Determinism rules
 
-- `ChartaChart` defaults to the stub metrics provider, so goldens do not
-  depend on fonts installed on the machine. Set `Chart.Metrics.UseStub = False`
-  only for app rendering or a deliberate platform-fidelity fixture.
+- The fixture builder sets the stub metrics provider explicitly, so goldens do
+  not depend on fonts installed on the machine. Applications use platform
+  metrics by default; set `Chart.Metrics.UseStub = True` only for tests or a
+  deliberate platform-fidelity fixture.
 - SVG is LF-only, fixed precision (at most two decimals, trailing zeros
   trimmed), scene order preserved, with no clock, locale, ids or timestamps.
 - Regenerate goldens only after reviewing the SVG diff. A golden change is a
@@ -81,7 +82,8 @@ expected/scene.svg        exact golden, LF endings
 7. `tools/package-b4xlib.ps1`
 
 With `-RunEmulator`, the connected device/emulator is used to install and run
-the B4A smoke suite (`tools/run-b4a-tests.ps1 -NoBuild`).
+the B4A smoke suite (`tools/run-b4a-tests.ps1 -NoBuild`); it reports 39 checks
+on `emulator-5554`.
 
 Options: `-SkipBridge`, `-SkipExamples`, `-SkipB4A`, `-RunEmulator`.
 
@@ -123,5 +125,5 @@ logcat and exits:
 
 The suite proves that Android `Canvas` PNG rendering, `Paint` text metrics,
 PNG dimensions at 72/144 DPI and the pure-B4X SVG path actually run on the
-device. In this environment no emulator was attached, so the runner has not
-been executed yet; it exits 3 with a clear message until one is available.
+device. It passed **39 checks, 0 errors** on `emulator-5554`. The runner still
+exits 3 with a clear message when no device is attached.

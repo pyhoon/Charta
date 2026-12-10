@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Layout
 ModulesStructureVersion=1
 Type=Class
@@ -77,7 +77,7 @@ Public Sub Initialize
 	Errors.Initialize
 
 	Metrics.Initialize
-	Metrics.UseStub = True
+	Metrics.UseStub = False
 
 	ChartType = "bar"
 	Width = 480
@@ -719,12 +719,6 @@ Private Sub AddTextBlock (Text As String, X As Double, Y As Double, MaxW As Doub
 		mScene.AddText(lx, Y + i * m.LineHeight, lw, m.LineHeight, m.Ascent, line, FontFamily, Size, Bold, False, Align, Colour)
 	Next
 	Return m.Height
-End Sub
-
-Private Sub DrawLabelLeft (Text As String, X As Double, TopY As Double, Size As Double, Colour As String)
-	Dim w As Double = Metrics.MeasureLine(Text, FontFamily, Size, False, False)
-	Dim lh As Double = Metrics.LineHeight(Size)
-	mScene.AddText(X, TopY, w, lh, Size * 0.8, Text, FontFamily, Size, False, False, "left", Colour)
 End Sub
 
 Private Sub DrawLabelCentre (Text As String, CentreX As Double, TopY As Double, Size As Double, Colour As String)

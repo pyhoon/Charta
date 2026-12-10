@@ -2,9 +2,8 @@ Build1=Default,b4a.example
 FileGroup1=Default Group
 Group=Default Group
 Library1=core
-Library2=json
-Library3=javaobject
-Library4=ime
+Library2=javaobject
+Library3=ime
 ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~'End of default text.~\n~
 Module1=|relative|..\..\source\ChartaChart
 Module2=|relative|..\..\source\ChartaDiagnostic
@@ -23,21 +22,21 @@ Module14=|relative|..\..\source\ChartaTicks
 Module15=|relative|..\..\source\ChartaUnits
 Module16=|relative|..\..\source\ChartaVersion
 NumberOfFiles=0
-NumberOfLibraries=4
+NumberOfLibraries=3
 NumberOfModules=16
 Version=14.2
 @EndOfDesignText@
 #Region Project Attributes
 	#ApplicationLabel: Charta Example
 	#VersionCode: 1
-	#VersionName: 0.9
+	#VersionName: 1.0
 	#SupportedOrientations: unspecified
 	#EdgeToEdgeOldDevices: True
 #End Region
 #Region Project Copyright
 #LibraryName: ChartaExample
 #LibraryAuthor: pyhoon
-#LibraryVersion: 0.9
+#LibraryVersion: 1.0
 #End Region
 #Region Activity Attributes
 	#FullScreen: False
@@ -60,7 +59,6 @@ Sub Activity_Create(FirstTime As Boolean)
 	c.Height = 260
 	c.Title = "Market share"
 	c.ValueFormat = "#,##0"
-	c.Metrics.UseStub = False
 
 	Dim cats As List
 	cats.Initialize

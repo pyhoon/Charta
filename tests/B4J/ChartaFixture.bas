@@ -53,6 +53,8 @@ End Sub
 Public Sub BuildChart As ChartaChart
 	Dim c As ChartaChart
 	c.Initialize
+	'Goldens must not depend on installed fonts.
+	c.Metrics.UseStub = True
 
 	Dim t As String = Str(Spec, "type")
 	If t.Length > 0 Then c.ChartType = t

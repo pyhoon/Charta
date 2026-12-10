@@ -2,8 +2,7 @@ AppType=StandardJava
 Build1=Default,b4j.example
 Group=Default Group
 Library1=jcore
-Library2=json
-Library3=javaobject
+Library2=javaobject
 Module1=|relative|..\ChartaChart
 Module10=|relative|..\ChartaSeries
 Module11=|relative|..\ChartaSvg
@@ -22,7 +21,7 @@ Module8=|relative|..\ChartaScale
 Module9=|relative|..\ChartaScene
 Module17=|relative|..\ChartaRepot
 NumberOfFiles=0
-NumberOfLibraries=3
+NumberOfLibraries=2
 NumberOfModules=17
 Version=10.7
 @EndOfDesignText@
@@ -33,7 +32,7 @@ Version=10.7
 #Region Project Copyright
 #LibraryName: Charta
 #LibraryAuthor: Aeric Poon
-#LibraryVersion: 0.9
+#LibraryVersion: 1.0
 'Builds the Charta library. It also runs as a console smoke check so the
 'command-line build proves the modules link (tools/test.ps1, tools/package-b4xlib.ps1).
 #End Region

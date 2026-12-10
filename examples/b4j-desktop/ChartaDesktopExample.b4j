@@ -1,10 +1,9 @@
-﻿AppType=JavaFX
+AppType=JavaFX
 Build1=Default,b4j.example
 Group=Default Group
 Library1=jcore
 Library2=jfx
-Library3=json
-Library4=javaobject
+Library3=javaobject
 Module1=|relative|..\..\source\ChartaChart
 Module10=|relative|..\..\source\ChartaSeries
 Module11=|relative|..\..\source\ChartaSvg
@@ -22,7 +21,7 @@ Module7=|relative|..\..\source\ChartaPng
 Module8=|relative|..\..\source\ChartaScale
 Module9=|relative|..\..\source\ChartaScene
 NumberOfFiles=0
-NumberOfLibraries=4
+NumberOfLibraries=3
 NumberOfModules=16
 Version=10.7
 @EndOfDesignText@
@@ -46,7 +45,6 @@ Sub AppStart (Form1 As Form, Args() As String)
 	c.Title = "Monthly trend"
 	c.Subtitle = "Units sold"
 	c.ValueFormat = "#,##0"
-	c.Metrics.UseStub = False
 
 	Dim cats As List
 	cats.Initialize

@@ -74,7 +74,7 @@ End Sub
 '---------------------------------------------------------------- tests
 
 Private Sub TestVersion
-	Check(ChartaVersion.LibraryVersion = "0.9.0", "library version is 0.9.0")
+	Check(ChartaVersion.LibraryVersion = "1.0.0", "library version is 0.9.0")
 	Check(ChartaVersion.SceneVersion = 1, "scene version is 1")
 End Sub
 

@@ -1,4 +1,4 @@
-﻿B4J=true
+B4J=true
 Group=Export
 ModulesStructureVersion=1
 Type=Code
@@ -173,7 +173,6 @@ Private Sub AppendText (sb As StringBuilder, op As ChartaOp)
 	sb.Append(" font-size=").Append(Q(Num(op.FontSize)))
 	If op.Bold Then sb.Append(" font-weight=").Append(Q("bold"))
 	If op.Italic Then sb.Append(" font-style=").Append(Q("italic"))
-	If op.Underline Then sb.Append(" text-decoration=").Append(Q("underline"))
 	sb.Append(" fill=").Append(Q(Esc(fill)))
 	sb.Append(" xml:space=").Append(Q("preserve"))
 	sb.Append(">").Append(Esc(op.Text)).Append("</text>").Append(Chr(10))
@@ -211,8 +210,7 @@ End Sub
 Private Sub Num (V As Double) As String
 	If Abs(V) < 0.005 Then Return "0"
 	Dim s As String = ChartaUnits.FormatNumber(V, 2)
-	Dim dot As Int = s.IndexOf(".")
-	If dot >= 0 Then
+	If s.IndexOf(".") >= 0 Then
 		Do While s.EndsWith("0")
 			s = s.SubString2(0, s.Length - 1)
 		Loop

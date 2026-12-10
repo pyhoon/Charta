@@ -2,10 +2,8 @@ Build1=Default,b4a.example
 FileGroup1=Default Group
 Group=Default Group
 Library1=core
-Library2=json
-Library3=javaobject
-Library4=xui
-Library5=ime
+Library2=javaobject
+Library3=ime
 ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.LightTheme)~\n~'End of default text.~\n~
 Module1=|relative|..\ChartaDiagnostic
 Module2=|relative|..\ChartaDiagnostics
@@ -25,21 +23,21 @@ Module15=|relative|..\ChartaPng
 Module16=|relative|..\ChartaSvg
 Module17=|relative|..\ChartaRepot
 NumberOfFiles=0
-NumberOfLibraries=5
+NumberOfLibraries=3
 NumberOfModules=17
 Version=14.2
 @EndOfDesignText@
 #Region Project Attributes
 	#ApplicationLabel: Charta
 	#VersionCode: 1
-	#VersionName: 0.9
+	#VersionName: 1.0
 	#SupportedOrientations: unspecified
 	#EdgeToEdgeOldDevices: True
 #End Region
 #Region Project Copyright
 #LibraryName: Charta
 #LibraryAuthor: Aeric Poon
-#LibraryVersion: 0.9
+#LibraryVersion: 1.0
 #End Region
 #Region Activity Attributes
 	#FullScreen: False
@@ -47,16 +45,14 @@ Version=14.2
 #End Region
 
 Sub Process_Globals
-	Private xui As XUI
+
 End Sub
 
 Sub Globals
-	Private root As B4XView
+
 End Sub
 
 Sub Activity_Create(FirstTime As Boolean)
-	root = xui.CreatePanel("")
-	Activity.AddView(root, 0, 0, 100%x, 100%y)
 	Dim mm As Double = ChartaUnits.Millimetres(12)
 	Log("Charta " & ChartaVersion.LibraryVersion & " loaded; 12mm = " & ChartaUnits.FormatNumber(mm, 4) & " pt")
 End Sub
