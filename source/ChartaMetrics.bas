@@ -24,6 +24,9 @@ Sub Class_Globals
 	Public StubSpaceFactor As Double
 	Public BoldFactor As Double
 	Public LineSpacing As Double
+
+	'B4A Paint used for platform measurement; initialized lazily.
+	Private mPaint As JavaObject
 End Sub
 
 Public Sub Initialize
@@ -40,8 +43,26 @@ End Sub
 
 Public Sub MeasureLine (Text As String, Family As String, SizePt As Double, Bold As Boolean, Italic As Boolean) As Double
 	If UseStub Then Return StubWidth(Text, SizePt, Bold)
-	' M3 replaces this with platform measurement.
+	#If B4J
+	Try
+		Dim jo As JavaObject
+		jo.InitializeStatic("b4j.example.chartametrics")
+		Return jo.RunMethod("measure", Array(Text, Family, SizePt, Bold, Italic))
+	Catch
+		Return StubWidth(Text, SizePt, Bold)
+	End Try
+	#Else If B4A
+	Try
+		EnsureB4APaint
+		mPaint.RunMethod("setTextSize", Array(SizePt))
+		mPaint.RunMethod("setTypeface", Array(TypefaceForB4A(Bold, Italic)))
+		Return mPaint.RunMethod("measureText", Array(Text))
+	Catch
+		Return StubWidth(Text, SizePt, Bold)
+	End Try
+	#Else
 	Return StubWidth(Text, SizePt, Bold)
+	#End If
 End Sub
 
 'Measures and wraps a block. Explicit CR, LF and CRLF start a new line.
@@ -77,6 +98,26 @@ Public Sub FontKey (Family As String, SizePt As Double, Bold As Boolean, Italic 
 End Sub
 
 '---------------------------------------------------------------- private
+
+Private Sub EnsureB4APaint
+	#If B4A
+	If mPaint.IsInitialized Then Return
+	mPaint.InitializeNewInstance("android.graphics.Paint", Null)
+	mPaint.RunMethod("setAntiAlias", Array(True))
+	#End If
+End Sub
+
+#If B4A
+'Uses the Android sans-serif family; family names are not resolved on B4A.
+Private Sub TypefaceForB4A (Bold As Boolean, Italic As Boolean) As JavaObject
+	Dim style As Int = 0
+	If Bold Then style = style + 1
+	If Italic Then style = style + 2
+	Dim tf As JavaObject
+	tf.InitializeStatic("android.graphics.Typeface")
+	Return tf.RunMethod("create", Array("sans-serif", style))
+End Sub
+#End If
 
 Private Sub StubWidth (Text As String, SizePt As Double, Bold As Boolean) As Double
 	Dim w As Double = 0
@@ -211,3 +252,25 @@ Private Sub CharBreak (W As String, SizePt As Double, Bold As Boolean, MaxWidth 
 	Loop
 	Return seg.ToString
 End Sub
+
+#If B4J
+#If Java
+import java.awt.*;
+import java.awt.image.BufferedImage;
+
+private static final BufferedImage metricsImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+
+public static double measure(String text, String family, double size, boolean bold, boolean italic) {
+    int style = (bold ? Font.BOLD : 0) | (italic ? Font.ITALIC : 0);
+    String fam = (family == null || family.length() == 0) ? "SansSerif" : family;
+    Font f = new Font(fam, style, 1).deriveFont((float) size);
+    Graphics2D g = metricsImage.createGraphics();
+    try {
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        return g.getFontMetrics(f).stringWidth(text);
+    } finally {
+        g.dispose();
+    }
+}
+#End If
+#End If

@@ -342,12 +342,14 @@ Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
 differentiator and the cheapest golden format.
 
-**Progress (2026-12-10):** M0–M2 are complete. The deterministic core
-(units, scene/op contract, linear/log/category scales, 1/2/2.5/5/10 ticks,
-number formats, stub metrics, diagnostics) and the chart builder (line, bar,
-stacked bar, horizontal bar, pie, donut; axes, ticks, title, legend) compile
-on B4J and B4A and pass 106 checks. `dist\Charta.b4xlib` is packaged. Next:
-M3 (B4J AWT and B4A Canvas PNG backends).
+**Progress (2026-12-10):** M0–M3 are complete. The deterministic core,
+the chart builder (line, bar, stacked bar, horizontal bar, pie, donut; axes,
+ticks, title, legend) and the PNG backends (B4J Java2D headless, B4A Android
+Canvas) compile on B4J and B4A and pass 117 checks, including PNG signature
+and pixel dimensions at 72/144/300 DPI. `dist\Charta.b4xlib` is packaged.
+Platform text measurement is implemented (AWT on B4J, Paint on B4A) but the
+chart builder still defaults to the deterministic stub; flip that default
+after the B4A emulator smoke run. Next: M4 (pure-B4X SVG backend).
 
 Post-1.0, demand-gated: candle, waterfall, radar, bubble, Gantt (learn from
 `xGantt`), interactive UI wrapper (xChart snapshots), Chart.js HTML adapter,

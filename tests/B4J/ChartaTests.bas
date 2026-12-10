@@ -35,6 +35,7 @@ Public Sub Run
 	TestPieChart
 	TestChartValidation
 	TestChartDeterminism
+	TestPngRender
 End Sub
 
 Public Sub SummaryText As String
@@ -415,4 +416,63 @@ Private Sub FirstTextX (sc As ChartaScene) As Double
 		If op.OpType = "text" Then Return op.X
 	Next
 	Return -1
+End Sub
+
+Private Sub TestPngRender
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.Width = 400
+	c.Height = 240
+	c.Title = "PNG"
+	c.Metrics.UseStub = False
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 30))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "png chart builds")
+
+	Dim p72() As Byte = ChartaPng.Render(sc, 72)
+	Check(p72.Length > 100, "png 72 bytes")
+	Check(IsPng(p72), "png signature")
+	Check(PngInt(p72, 16) = 400, "png 72 width")
+	Check(PngInt(p72, 20) = 240, "png 72 height")
+
+	Dim p144() As Byte = ChartaPng.Render(sc, 144)
+	Check(PngInt(p144, 16) = 800, "png 144 width")
+	Check(PngInt(p144, 20) = 480, "png 144 height")
+
+	Dim p300() As Byte = ChartaPng.Render(sc, 300)
+	Check(PngInt(p300, 16) = Round(400 * 300 / 72), "png 300 width")
+	Check(PngInt(p300, 20) = Round(240 * 300 / 72), "png 300 height")
+
+	Dim fileOk As Boolean = ChartaPng.RenderToFile(sc, 72, File.DirApp, "charta-test.png")
+	Check(fileOk, "png file written")
+	Check(File.Exists(File.DirApp, "charta-test.png"), "png file exists")
+	File.Delete(File.DirApp, "charta-test.png")
+End Sub
+
+Private Sub IsPng (b() As Byte) As Boolean
+	If b.Length < 24 Then Return False
+	Dim sig() As Int = Array As Int(137, 80, 78, 71, 13, 10, 26, 10)
+	Dim i As Int
+	For i = 0 To 7
+		If ByteVal(b(i)) <> sig(i) Then Return False
+	Next
+	Return True
+End Sub
+
+'PNG width/height are 4-byte big-endian values at offsets 16 and 20.
+Private Sub PngInt (b() As Byte, Offset As Int) As Long
+	Dim v As Long = 0
+	Dim i As Int
+	For i = 0 To 3
+		v = v * 256 + ByteVal(b(Offset + i))
+	Next
+	Return v
+End Sub
+
+Private Sub ByteVal (b As Byte) As Int
+	Dim v As Int = b
+	If v < 0 Then v = v + 256
+	Return v
 End Sub

@@ -15,14 +15,15 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **M2 complete (basic charts).** The core compiles on B4J and B4A and
-passes 106 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
+Status: **M3 complete (PNG renderer).** The core compiles on B4J and B4A and
+passes 117 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
 `tools/package-b4xlib.ps1`. Implemented: line, bar, stacked bar, horizontal
-bar, pie and donut, with axes, ticks, title and legend. No renderer yet: the
-PNG/SVG backends are M3/M4. See [PLAN.md](PLAN.md) for architecture,
-milestones and scope, and [docs/decisions](docs/decisions/README.md) for the
-accepted identity (ADR 0001) and scene contract (ADR 0002). Nothing is
-published yet.
+bar, pie and donut with axes, ticks, title and legend, plus PNG output at an
+explicit DPI (B4J Java2D headless, B4A Android Canvas). SVG is M4. The B4A
+backend is compile-verified; emulator smoke is pending. See
+[PLAN.md](PLAN.md) for architecture, milestones and scope, and
+[docs/decisions](docs/decisions/README.md) for the accepted identity
+(ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
 
 The name is always qualified as **"Charta for B4X"**; the bare name is used by
 several unrelated chart and PDF products outside the B4X ecosystem.
@@ -40,13 +41,17 @@ Chart.ValueFormat = "#,##0"
 Chart.SetCategories(Months)
 Chart.AddSeries("Revenue", Revenue)
 
+' Platform-accurate text; leave the default stub for reproducible tests.
+Chart.Metrics.UseStub = False
+
 Dim Scene As ChartaScene = Chart.Build
 If Chart.Errors.HasErrors Then
     ' inspect Chart.Errors.Items
 End If
 
-' PNG backend arrives in M3; SVG in M4. The scene above is the contract.
+' 144 DPI PNG bytes, or write straight to a folder.
 File.WriteBytes(Dir, "chart.png", ChartaPng.Render(Scene, 144))
+ChartaPng.RenderToFile(Scene, 144, Dir, "chart.png")
 ```
 
 Then reference `chart.png` from a `.repot` template's `image` element, or use

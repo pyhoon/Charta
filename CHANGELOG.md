@@ -22,8 +22,14 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   value formats.
 - Chart validation diagnostics: unknown type, zero size, missing series,
   category/value length mismatch, negative or zero pie data.
+- PNG backend (`ChartaPng`): explicit DPI, B4J Java2D (headless AWT) and B4A
+  Android Canvas. B4J renders PNG bytes and files; B4A renders through a
+  mutable bitmap and a temp file. PNG signature and pixel dimensions are
+  asserted at 72/144/300 DPI.
+- Platform text measurement: AWT on B4J, Android Paint on B4A, falling back
+  to the deterministic stub when unavailable.
 - Structured diagnostics collection (errors, warnings, stable codes).
-- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 106-check
+- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 117-check
   unit-test harness (`tools/test.ps1`).
 
 ### Notes

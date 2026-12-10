@@ -21,9 +21,10 @@ Module11=|relative|..\ChartaTicks
 Module12=|relative|..\ChartaUnits
 Module13=|relative|..\ChartaVersion
 Module14=|relative|..\ChartaChart
+Module15=|relative|..\ChartaPng
 NumberOfFiles=0
 NumberOfLibraries=5
-NumberOfModules=14
+NumberOfModules=15
 Version=14.2
 @EndOfDesignText@
 #Region Project Attributes
