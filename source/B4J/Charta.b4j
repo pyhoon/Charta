@@ -1,4 +1,4 @@
-﻿AppType=StandardJava
+AppType=StandardJava
 Build1=Default,b4j.example
 Group=Default Group
 Library1=jcore
@@ -20,9 +20,10 @@ Module6=|relative|..\ChartaOp
 Module7=|relative|..\ChartaPng
 Module8=|relative|..\ChartaScale
 Module9=|relative|..\ChartaScene
+Module17=|relative|..\ChartaRepot
 NumberOfFiles=0
 NumberOfLibraries=3
-NumberOfModules=16
+NumberOfModules=17
 Version=10.7
 @EndOfDesignText@
 #Region Project Attributes

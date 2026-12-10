@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.1",
+  "id": "charta.chart-report",
+  "name": "Chart report",
+  "description": "Repot Level-1 bridge fixture: a generated chart image in a real report.",
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "margins": { "top": "15mm", "right": "15mm", "bottom": "15mm", "left": "15mm" }
+  },
+  "fonts": {
+    "body": { "family": ["Arial", "sans-serif"], "size": 9 }
+  },
+  "styles": {
+    "title": { "font": "body", "size": 16, "bold": true },
+    "label": { "font": "body", "colour": "#555555" },
+    "cell": { "font": "body", "valign": "middle", "overflow": "grow" }
+  },
+  "parameters": [],
+  "dataSets": [
+    {
+      "name": "Rows",
+      "kind": "rows",
+      "fields": [
+        { "name": "Label", "type": "string" },
+        { "name": "Value", "type": "decimal" }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "type": "ReportHeader",
+      "id": "report-header",
+      "height": 270,
+      "elements": [
+        { "type": "text", "id": "title", "bounds": [0, 0, 400, 24], "style": "title", "text": "Quarterly revenue" },
+        { "type": "image", "id": "chart", "bounds": [0, 32, 510, 200], "resource": "chart.png", "fit": "contain" }
+      ]
+    },
+    {
+      "type": "Detail",
+      "id": "detail",
+      "dataSet": "Rows",
+      "height": 18,
+      "elements": [
+        { "type": "field", "id": "fld-label", "bounds": [0, 0, 240, 16], "style": "cell", "value": "{Label}" },
+        { "type": "field", "id": "fld-value", "bounds": [260, 0, 100, 16], "style": "cell", "value": "{Value}" }
+      ]
+    },
+    {
+      "type": "PageFooter",
+      "id": "page-footer",
+      "height": 20,
+      "elements": [
+        { "type": "field", "id": "page-no", "bounds": [0, 4, 200, 12], "style": "label", "value": "Page {page.number} of {page.count}" }
+      ]
+    }
+  ]
+}

@@ -68,6 +68,20 @@ expected/scene.svg        exact golden, LF endings
 3. Inspect `fixtures/<name>/expected/scene.svg` in a browser or editor.
 4. Run `.\tools\test.ps1` again and confirm `errors=0`.
 
+## Repot bridge
+
+`tools/test-repot.ps1` runs a separate end-to-end gate:
+
+1. Renders a chart PNG into `tests/RepotBridge/Fixtures/chart-report/`.
+2. Loads `template.repot`, whose image element references that PNG.
+3. Sets a `Rows` dataset and builds the report through Repot.
+4. Asserts the HTML contains `<img` and `chart.png`.
+5. Exports PDF and asserts a non-zero page count.
+
+Requirements: `C:\B4X\Additional\B4X\Repot.b4xlib` and
+`C:\B4X\Additional\B4J\pdfbox-app-3.0.8.jar`. The generated `chart.png`,
+`report.html` and `report.pdf` are git-ignored.
+
 ## B4A
 
 The B4A library and test sources compile against Android 36. The B4A PNG

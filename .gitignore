@@ -16,6 +16,8 @@ fixtures/**/actual/
 *.png
 !docs/**/*.png
 !examples/**/*.png
+tests/RepotBridge/Fixtures/**/report.html
+tests/RepotBridge/Fixtures/**/report.pdf
 
 # Editor/OS noise
 .vscode/

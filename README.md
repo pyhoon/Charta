@@ -15,15 +15,16 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **M5 complete (goldens + fixtures).** The core compiles on B4J and
-B4A and passes 140 checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
+Status: **M6 complete (Repot bridge).** The core compiles on B4J and B4A and
+passes 140 checks (`tools/test.ps1`), plus an 11-check end-to-end Repot bridge
+test (`tools/test-repot.ps1`); `dist\Charta.b4xlib` is built by
 `tools/package-b4xlib.ps1`. Implemented: line, bar, stacked bar, horizontal
 bar, pie and donut with axes, ticks, title and legend; PNG at an explicit DPI
 (B4J Java2D headless, B4A Android Canvas); a pure-B4X deterministic SVG
-backend; and data-driven SVG golden fixtures with a regeneration switch. The
-B4A backend is compile-verified; emulator smoke is pending. See
-[PLAN.md](PLAN.md) for architecture, milestones and scope, and
-[docs/decisions](docs/decisions/README.md) for the accepted identity
+backend; SVG goldens; and a Level-1 Repot bridge that renders a chart PNG into
+a template's resource folder. The B4A backend is compile-verified; emulator
+smoke is pending. See [PLAN.md](PLAN.md) for architecture, milestones and
+scope, and [docs/decisions](docs/decisions/README.md) for the accepted identity
 (ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
 
 The name is always qualified as **"Charta for B4X"**; the bare name is used by
@@ -61,11 +62,36 @@ Dim Svg As String = ChartaSvg.Render(Scene)
 Then reference `chart.png` from a `.repot` template's `image` element, or use
 the SVG output directly in an HTML report.
 
+## Repot integration
+
+Charta never depends on Repot. The Level-1 bridge only writes a PNG resource:
+
+```vb
+Dim Resource As String = ChartaRepot.RenderResource(Chart, 144, TemplateDir, "chart.png")
+```
+
+The template references it with a normal image element:
+
+```json
+{ "type": "image", "id": "chart", "bounds": [0, 32, 510, 200],
+  "resource": "chart.png", "fit": "contain" }
+```
+
+Repot then owns layout, pagination, PDF/HTML export and printing. The chart
+appears in PDF, HTML and B4A print output; Office exports (DOCX/XLSX) are built
+from the data model, not page ops, so they do not include the image.
+
+On B4A the template folder is usually read-only; render into a writable cache
+folder and load the template with that folder as `BaseDir` (or copy the
+template there first).
+
 ## Testing
 
 `tools/test.ps1` builds the B4J harness and runs unit checks, PNG checks and
 SVG golden fixtures. `-WriteGolden` regenerates
-`fixtures/*/expected/scene.svg`. See [docs/testing.md](docs/testing.md).
+`fixtures/*/expected/scene.svg`. `tools/test-repot.ps1` runs the end-to-end
+Repot bridge fixture (requires `Repot.b4xlib` and PDFBox in the additional
+libraries folder). See [docs/testing.md](docs/testing.md).
 
 ## Related projects
 

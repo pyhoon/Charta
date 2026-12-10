@@ -38,12 +38,18 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
 - Fixture harness: `fixtures/<name>/spec.json` builds a chart and compares
   `expected/scene.svg` exactly. `tools/test.ps1 -WriteGolden` regenerates the
   goldens. Seven chart fixtures and three validation fixtures ship.
+- Repot Level-1 bridge (`ChartaRepot`): `RenderResource`/`RenderSceneResource`
+  write a chart PNG into a template resource folder and return its name. The
+  end-to-end fixture loads a real `.repot` template, builds through Repot and
+  asserts the chart reaches HTML and PDF.
 
 ### Notes
 
 - PNG and SVG backends are implemented. SVG is the deterministic reference
   output; PNG is the placement artifact.
 - The B4A PNG backend is compile-verified; emulator smoke is still pending.
+- The Repot bridge test needs `Repot.b4xlib` and PDFBox installed; it is a
+  separate gate (`tools/test-repot.ps1`).
 - `ChartaChart` defaults to stub metrics for reproducible output; set
   `Chart.Metrics.UseStub = False` for platform-accurate text.
 - Scenes are internal; the JSON scene writer is not part of v0.1.

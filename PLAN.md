@@ -1,6 +1,6 @@
 # Charta — a headless-first charting library for B4X
 
-Status: **planning; M0-M5 complete (2026-12-10).** This document is the
+Status: **planning; M0-M6 complete (2026-12-10).** This document is the
 plan of record for a standalone charting library that complements Repot
 without becoming part of its engine.
 
@@ -342,17 +342,19 @@ Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
 differentiator and the cheapest golden format.
 
-**Progress (2026-12-10):** M0–M5 are complete. The deterministic core, the
+**Progress (2026-12-10):** M0–M6 are complete. The deterministic core, the
 chart builder (line, bar, stacked bar, horizontal bar, pie, donut; axes,
 ticks, title, legend), the PNG backends (B4J Java2D headless, B4A Android
-Canvas), the pure-B4X SVG backend and the fixture/golden harness compile on
-B4J and B4A and pass 140 checks. Coverage includes PNG signature/dimensions
-at 72/144/300 DPI, deterministic SVG output, seven SVG goldens and three
-validation fixtures. `dist\Charta.b4xlib` is packaged. Platform text
-measurement is implemented (AWT on B4J, Paint on B4A) but the chart builder
-still defaults to the deterministic stub; flip that default after the B4A
-emulator smoke run. Next: M6 (Repot Level-1 bridge and an end-to-end .repot
-fixture).
+Canvas), the pure-B4X SVG backend, the fixture/golden harness and the Level-1
+Repot bridge compile on B4J and B4A. The main suite passes 140 checks; the
+bridge fixture passes 11 checks, including HTML and PDF export. Coverage
+includes PNG signature/dimensions at 72/144/300 DPI, deterministic SVG
+output, seven SVG goldens, three validation fixtures and a real `.repot`
+template whose image element points at a generated chart.
+`dist\Charta.b4xlib` is packaged. Platform text measurement is implemented
+(AWT on B4J, Paint on B4A) but the chart builder still defaults to the
+deterministic stub; flip that default after the B4A emulator smoke run. Next:
+M7 (docs, examples, packaging and the 1.0 release gate).
 
 Post-1.0, demand-gated: candle, waterfall, radar, bubble, Gantt (learn from
 `xGantt`), interactive UI wrapper (xChart snapshots), Chart.js HTML adapter,

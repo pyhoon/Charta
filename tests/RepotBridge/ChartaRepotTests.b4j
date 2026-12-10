@@ -1,0 +1,192 @@
+AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=json
+Library3=javaobject
+Library4=repot
+Module1=|relative|..\..\source\ChartaChart
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaRepot
+Module9=|relative|..\..\source\ChartaScale
+Module10=|relative|..\..\source\ChartaScene
+Module11=|relative|..\..\source\ChartaSeries
+Module12=|relative|..\..\source\ChartaSvg
+Module13=|relative|..\..\source\ChartaTextMetrics
+Module14=|relative|..\..\source\ChartaTickSet
+Module15=|relative|..\..\source\ChartaTicks
+Module16=|relative|..\..\source\ChartaUnits
+Module17=|relative|..\..\source\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=4
+NumberOfModules=17
+Version=10.7
+@EndOfDesignText@
+'End-to-end fixture: generate a chart PNG, load a real .repot template that
+'references it, build through Repot, export HTML and PDF, and assert the
+'chart reaches both outputs.
+'
+'Usage:
+'  java -jar ChartaRepotTests.jar <fixtures folder>
+'
+'Writes charta-repot-tests.txt next to the jar. tools/test-repot.ps1 greps
+'the first line for errors=0.
+
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+	#AdditionalJar: C:\B4X\Additional\B4J\pdfbox-app-3.0.8.jar
+#End Region
+
+Sub Process_Globals
+	Private Checks As Int
+	Private Failures As List
+	Private FixtureDir As String
+End Sub
+
+Sub AppStart (Args() As String)
+	Checks = 0
+	Failures.Initialize
+
+	If Args.Length < 1 Then
+		Failures.Add("fixture folder argument is required")
+		Finish
+		Return
+	End If
+	FixtureDir = Args(0)
+	If FolderExists(FixtureDir) = False Then
+		Failures.Add("fixture folder not found: " & FixtureDir)
+		Finish
+		Return
+	End If
+
+	RunBridge
+	Finish
+End Sub
+
+Private Sub RunBridge
+	'1. Generate the chart before the template is validated (the validator
+	'   requires image resources to exist).
+	Dim cats As List
+	cats.Initialize
+	cats.Add("Q1")
+	cats.Add("Q2")
+	cats.Add("Q3")
+	cats.Add("Q4")
+
+	Dim vals As List
+	vals.Initialize
+	vals.Add(1200)
+	vals.Add(1450)
+	vals.Add(1600)
+	vals.Add(1800)
+
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.Width = 510
+	c.Height = 200
+	c.Title = "Quarterly revenue"
+	c.ValueFormat = "#,##0"
+	c.Metrics.UseStub = False
+	c.SetCategories(cats)
+	c.AddSeries("Revenue", vals)
+
+	Dim res As String = ChartaRepot.RenderResource(c, 144, FixtureDir, "chart.png")
+	Check(c.Errors.HasErrors = False, "chart builds")
+	Check(res = "chart.png", "render returns resource name")
+	Check(File.Exists(FixtureDir, "chart.png"), "chart png exists")
+	If File.Exists(FixtureDir, "chart.png") Then
+		Check(File.Size(FixtureDir, "chart.png") > 1000, "chart png has content")
+	End If
+
+	'2. Load the template that references the chart.
+	Dim app As Repot
+	app.Initialize
+	If app.LoadTemplate(FixtureDir, "template.repot") = False Then
+		Failures.Add("LoadTemplate failed")
+		Return
+	End If
+
+	Dim rows As List
+	rows.Initialize
+	rows.Add(Record("Q1", 1200))
+	rows.Add(Record("Q2", 1450))
+	rows.Add(Record("Q3", 1600))
+	rows.Add(Record("Q4", 1800))
+	app.SetDataSource("Rows", rows)
+
+	Dim result As ReportResult = app.Build
+	Check(result.Success, "report builds")
+	If result.Errors.Size > 0 Then
+		For Each d As ReportDiagnostic In result.Errors
+			Failures.Add("  " & d.Code & ": " & d.Message)
+		Next
+	End If
+	If result.Success = False Then Return
+
+	'3. The chart must reach HTML.
+	Dim html As String = app.GetHtml
+	Check(html.IndexOf("<img") >= 0, "html contains an image")
+	Check(html.IndexOf("chart.png") >= 0, "html references chart.png")
+
+	Dim htmlPath As String = FixtureDir & "\report.html"
+	Check(app.ExportHtml(htmlPath), "html export")
+	Check(File.Exists(FixtureDir, "report.html"), "html file exists")
+
+	'4. The chart must reach PDF, with at least one page.
+	Dim pdfPath As String = FixtureDir & "\report.pdf"
+	Check(app.ExportPdf(pdfPath), "pdf export")
+	If File.Exists(FixtureDir, "report.pdf") Then
+		Check(app.GetPdfPageCount(pdfPath) > 0, "pdf has pages")
+	Else
+		Failures.Add("pdf file was not written")
+	End If
+End Sub
+
+Private Sub Record (Label As String, Value As Double) As Map
+	Dim m As Map
+	m.Initialize
+	m.Put("Label", Label)
+	m.Put("Value", Value)
+	Return m
+End Sub
+
+Private Sub Check (Condition As Boolean, Message As String)
+	Checks = Checks + 1
+	If Condition = False Then Failures.Add(Message)
+End Sub
+
+Private Sub FolderExists (Path As String) As Boolean
+	Try
+		Dim l As List = File.ListFiles(Path)
+		Return True
+	Catch
+		Return False
+	End Try
+End Sub
+
+Private Sub Finish
+	Dim result As String
+	If Failures.Size = 0 Then
+		result = "PASS checks=" & Checks & " errors=0"
+	Else
+		result = "FAIL checks=" & Checks & " errors=" & Failures.Size
+	End If
+	Dim sb As StringBuilder
+	sb.Initialize
+	sb.Append(result)
+	For Each f As String In Failures
+		sb.Append(CRLF).Append("  ").Append(f)
+	Next
+	File.WriteString(File.DirApp, "charta-repot-tests.txt", sb.ToString & CRLF)
+	Log(result)
+	For Each f As String In Failures
+		Log("  " & f)
+	Next
+End Sub
