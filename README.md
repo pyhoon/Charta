@@ -119,4 +119,4 @@ See [examples/README.md](examples/README.md).
 
 ## License
 
-MIT © 2026 pyhoon.
+MIT © 2026 Poon Yip Hoon (Aeric).

@@ -404,7 +404,7 @@ B4i backend.
 | Which chart types ship first? | Line, grouped bar, stacked bar, horizontal bar, pie, donut. Area, scatter, bubble and others are post-1.0. |
 | Are charts required in DOCX/XLSX? | No. Charts ship in PDF, HTML and print; Office exports consume the data model. |
 | Is Repot Level 1 enough? | Yes for 1.0. Level 2 (op bridge) and Level 3 (native chart op) remain future options. |
-| MIT copyright holder? | `pyhoon`. |
+| MIT copyright holder? | `Poon Yip Hoon (Aeric)` (`pyhoon` on GitHub). |
 | Where is it published? | `pyhoon/Charta`, released as 1.0.0 on 2026-12-10. |
 
 ## 11. References (prior art)

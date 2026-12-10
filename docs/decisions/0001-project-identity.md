@@ -82,5 +82,5 @@ existing Charta products.
 - The core package is MIT. Optional adapters that touch LGPL components
   (JFreeChart, Pygal) or JavaFX (GPLv2+CE) are documented separately and are
   never linked into `Charta.b4xlib`.
-- The copyright holder line in `LICENSE` is `pyhoon` (the GitHub handle),
-  set at the owner's request.
+- The copyright holder line in `LICENSE` is `Poon Yip Hoon (Aeric)`
+  (GitHub `pyhoon`), set at the owner's request.
