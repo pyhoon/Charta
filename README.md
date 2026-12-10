@@ -15,12 +15,13 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **M4 complete (PNG + SVG).** The core compiles on B4J and B4A and
-passes 130 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
+Status: **M5 complete (goldens + fixtures).** The core compiles on B4J and
+B4A and passes 140 checks (`tools/test.ps1`); `dist\Charta.b4xlib` is built by
 `tools/package-b4xlib.ps1`. Implemented: line, bar, stacked bar, horizontal
 bar, pie and donut with axes, ticks, title and legend; PNG at an explicit DPI
-(B4J Java2D headless, B4A Android Canvas); and a pure-B4X deterministic SVG
-backend. The B4A backend is compile-verified; emulator smoke is pending. See
+(B4J Java2D headless, B4A Android Canvas); a pure-B4X deterministic SVG
+backend; and data-driven SVG golden fixtures with a regeneration switch. The
+B4A backend is compile-verified; emulator smoke is pending. See
 [PLAN.md](PLAN.md) for architecture, milestones and scope, and
 [docs/decisions](docs/decisions/README.md) for the accepted identity
 (ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
@@ -59,6 +60,12 @@ Dim Svg As String = ChartaSvg.Render(Scene)
 
 Then reference `chart.png` from a `.repot` template's `image` element, or use
 the SVG output directly in an HTML report.
+
+## Testing
+
+`tools/test.ps1` builds the B4J harness and runs unit checks, PNG checks and
+SVG golden fixtures. `-WriteGolden` regenerates
+`fixtures/*/expected/scene.svg`. See [docs/testing.md](docs/testing.md).
 
 ## Related projects
 

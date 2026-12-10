@@ -32,8 +32,12 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   fixed-precision numbers, XML escaping, polyline/polygon series, pie/donut
   arc paths, text with explicit families and sizes. Runs headless everywhere.
 - Structured diagnostics collection (errors, warnings, stable codes).
-- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 130-check
+- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 140-check
   unit-test harness (`tools/test.ps1`).
+
+- Fixture harness: `fixtures/<name>/spec.json` builds a chart and compares
+  `expected/scene.svg` exactly. `tools/test.ps1 -WriteGolden` regenerates the
+  goldens. Seven chart fixtures and three validation fixtures ship.
 
 ### Notes
 

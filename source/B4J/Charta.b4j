@@ -1,25 +1,25 @@
-AppType=StandardJava
+﻿AppType=StandardJava
 Build1=Default,b4j.example
 Group=Default Group
 Library1=jcore
 Library2=json
 Library3=javaobject
-Module1=|relative|..\ChartaDiagnostic
-Module2=|relative|..\ChartaDiagnostics
-Module3=|relative|..\ChartaMetrics
-Module4=|relative|..\ChartaNumberFormat
-Module5=|relative|..\ChartaOp
-Module6=|relative|..\ChartaScale
-Module7=|relative|..\ChartaScene
-Module8=|relative|..\ChartaSeries
-Module9=|relative|..\ChartaTextMetrics
-Module10=|relative|..\ChartaTickSet
-Module11=|relative|..\ChartaTicks
-Module12=|relative|..\ChartaUnits
-Module13=|relative|..\ChartaVersion
-Module14=|relative|..\ChartaChart
-Module15=|relative|..\ChartaPng
-Module16=|relative|..\ChartaSvg
+Module1=|relative|..\ChartaChart
+Module10=|relative|..\ChartaSeries
+Module11=|relative|..\ChartaSvg
+Module12=|relative|..\ChartaTextMetrics
+Module13=|relative|..\ChartaTicks
+Module14=|relative|..\ChartaTickSet
+Module15=|relative|..\ChartaUnits
+Module16=|relative|..\ChartaVersion
+Module2=|relative|..\ChartaDiagnostic
+Module3=|relative|..\ChartaDiagnostics
+Module4=|relative|..\ChartaMetrics
+Module5=|relative|..\ChartaNumberFormat
+Module6=|relative|..\ChartaOp
+Module7=|relative|..\ChartaPng
+Module8=|relative|..\ChartaScale
+Module9=|relative|..\ChartaScene
 NumberOfFiles=0
 NumberOfLibraries=3
 NumberOfModules=16
@@ -31,7 +31,7 @@ Version=10.7
 #End Region
 #Region Project Copyright
 #LibraryName: Charta
-#LibraryAuthor: pyhoon
+#LibraryAuthor: Aeric Poon
 #LibraryVersion: 0.1
 'Builds the Charta library. It also runs as a console smoke check so the
 'command-line build proves the modules link (tools/test.ps1, tools/package-b4xlib.ps1).

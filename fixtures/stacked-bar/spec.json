@@ -1,0 +1,13 @@
+{
+  "type": "stackedbar",
+  "width": 400,
+  "height": 240,
+  "title": "Cost structure",
+  "categories": ["Q1", "Q2", "Q3", "Q4"],
+  "valueFormat": "#,##0",
+  "series": [
+    { "name": "Materials", "values": [400, 420, 460, 500] },
+    { "name": "Labour", "values": [250, 270, 290, 310] },
+    { "name": "Overhead", "values": [120, 130, 140, 150] }
+  ]
+}

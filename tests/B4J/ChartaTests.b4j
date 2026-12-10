@@ -4,26 +4,27 @@ Group=Default Group
 Library1=jcore
 Library2=json
 Library3=javaobject
-Module1=|relative|..\..\source\ChartaDiagnostic
-Module2=|relative|..\..\source\ChartaDiagnostics
-Module3=|relative|..\..\source\ChartaMetrics
-Module4=|relative|..\..\source\ChartaNumberFormat
-Module5=|relative|..\..\source\ChartaOp
-Module6=|relative|..\..\source\ChartaScale
-Module7=|relative|..\..\source\ChartaScene
-Module8=|relative|..\..\source\ChartaSeries
-Module9=|relative|..\..\source\ChartaTextMetrics
-Module10=|relative|..\..\source\ChartaTickSet
-Module11=|relative|..\..\source\ChartaTicks
-Module12=|relative|..\..\source\ChartaUnits
-Module13=|relative|..\..\source\ChartaVersion
-Module14=ChartaTests
-Module15=|relative|..\..\source\ChartaPng
-Module16=|relative|..\..\source\ChartaChart
-Module17=|relative|..\..\source\ChartaSvg
+Module1=|relative|..\..\source\ChartaChart
+Module10=|relative|..\..\source\ChartaSeries
+Module11=|relative|..\..\source\ChartaSvg
+Module12=ChartaTests
+Module13=|relative|..\..\source\ChartaTextMetrics
+Module14=|relative|..\..\source\ChartaTicks
+Module15=|relative|..\..\source\ChartaTickSet
+Module16=|relative|..\..\source\ChartaUnits
+Module17=|relative|..\..\source\ChartaVersion
+Module18=ChartaFixture
+Module2=|relative|..\..\source\ChartaDiagnostic
+Module3=|relative|..\..\source\ChartaDiagnostics
+Module4=|relative|..\..\source\ChartaMetrics
+Module5=|relative|..\..\source\ChartaNumberFormat
+Module6=|relative|..\..\source\ChartaOp
+Module7=|relative|..\..\source\ChartaPng
+Module8=|relative|..\..\source\ChartaScale
+Module9=|relative|..\..\source\ChartaScene
 NumberOfFiles=0
 NumberOfLibraries=3
-NumberOfModules=17
+NumberOfModules=18
 Version=10.7
 @EndOfDesignText@
 'Charta M1 test harness.
@@ -45,9 +46,14 @@ Sub Process_Globals
 End Sub
 
 Sub AppStart (Args() As String)
+	Dim fixtures As String = "..\..\..\fixtures"
+	Dim writeGolden As Boolean = False
+	If Args.Length > 0 Then fixtures = Args(0)
+	If Args.Length > 1 Then writeGolden = Args(1).Trim.ToLowerCase = "write"
+
 	Dim t As ChartaTests
 	t.Initialize
-	t.Run
+	t.Run(fixtures, writeGolden)
 
 	Dim result As String
 	If t.Failures.Size = 0 Then

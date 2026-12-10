@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="420" height="220" viewBox="0 0 420 220" data-charta-scene="1">
+<rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">Monthly trend</text>
+<text x="12" y="36.8" font-family="Arial" font-size="9" fill="#555555" xml:space="preserve">Units sold</text>
+<rect x="34.2" y="42.4" width="373.8" height="127.4" fill="#ffffff"/>
+<line x1="34.2" y1="169.8" x2="408" y2="169.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="19.4" y="171.4" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">50</text>
+<line x1="31.2" y1="169.8" x2="34.2" y2="169.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="137.95" x2="408" y2="137.95" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="139.55" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">100</text>
+<line x1="31.2" y1="137.95" x2="34.2" y2="137.95" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="106.1" x2="408" y2="106.1" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="107.7" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">150</text>
+<line x1="31.2" y1="106.1" x2="34.2" y2="106.1" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="74.25" x2="408" y2="74.25" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="75.85" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">200</text>
+<line x1="31.2" y1="74.25" x2="34.2" y2="74.25" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="42.4" x2="408" y2="42.4" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="44" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">250</text>
+<line x1="31.2" y1="42.4" x2="34.2" y2="42.4" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="169.8" x2="408" y2="169.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="34.2" y1="42.4" x2="34.2" y2="169.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="65.35" y1="169.8" x2="65.35" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="58.75" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Jan</text>
+<line x1="127.65" y1="169.8" x2="127.65" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="121.05" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Feb</text>
+<line x1="189.95" y1="169.8" x2="189.95" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="183.35" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Mar</text>
+<line x1="252.25" y1="169.8" x2="252.25" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="245.65" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Apr</text>
+<line x1="314.55" y1="169.8" x2="314.55" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="307.95" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">May</text>
+<line x1="376.85" y1="169.8" x2="376.85" y2="172.8" stroke="#666666" stroke-width="0.5"/>
+<text x="370.25" y="181.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Jun</text>
+<polyline points="65.35,125.21 127.65,109.29 189.95,117.57 252.25,94.63 314.55,80.62 376.85,67.88" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+<path d="M 63.35 125.21 A 2 2 0 1 0 67.35 125.21 A 2 2 0 1 0 63.35 125.21 Z" fill="#1f4e79"/>
+<path d="M 125.65 109.29 A 2 2 0 1 0 129.65 109.29 A 2 2 0 1 0 125.65 109.29 Z" fill="#1f4e79"/>
+<path d="M 187.95 117.57 A 2 2 0 1 0 191.95 117.57 A 2 2 0 1 0 187.95 117.57 Z" fill="#1f4e79"/>
+<path d="M 250.25 94.63 A 2 2 0 1 0 254.25 94.63 A 2 2 0 1 0 250.25 94.63 Z" fill="#1f4e79"/>
+<path d="M 312.55 80.62 A 2 2 0 1 0 316.55 80.62 A 2 2 0 1 0 312.55 80.62 Z" fill="#1f4e79"/>
+<path d="M 374.85 67.88 A 2 2 0 1 0 378.85 67.88 A 2 2 0 1 0 374.85 67.88 Z" fill="#1f4e79"/>
+<polyline points="65.35,150.69 127.65,141.14 189.95,131.58 252.25,134.77 314.55,118.84 376.85,106.1" fill="none" stroke="#c55a11" stroke-width="1.5"/>
+<path d="M 63.35 150.69 A 2 2 0 1 0 67.35 150.69 A 2 2 0 1 0 63.35 150.69 Z" fill="#c55a11"/>
+<path d="M 125.65 141.14 A 2 2 0 1 0 129.65 141.14 A 2 2 0 1 0 125.65 141.14 Z" fill="#c55a11"/>
+<path d="M 187.95 131.58 A 2 2 0 1 0 191.95 131.58 A 2 2 0 1 0 187.95 131.58 Z" fill="#c55a11"/>
+<path d="M 250.25 134.77 A 2 2 0 1 0 254.25 134.77 A 2 2 0 1 0 250.25 134.77 Z" fill="#c55a11"/>
+<path d="M 312.55 118.84 A 2 2 0 1 0 316.55 118.84 A 2 2 0 1 0 312.55 118.84 Z" fill="#c55a11"/>
+<path d="M 374.85 106.1 A 2 2 0 1 0 378.85 106.1 A 2 2 0 1 0 374.85 106.1 Z" fill="#c55a11"/>
+<rect x="12" y="193.4" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="197.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Direct</text>
+<rect x="60.4" y="193.4" width="8" height="8" fill="#c55a11"/>
+<text x="72.4" y="197.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Partner</text>
+</svg>

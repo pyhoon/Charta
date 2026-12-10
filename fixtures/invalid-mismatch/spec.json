@@ -1,0 +1,8 @@
+{
+  "type": "bar",
+  "categories": ["A", "B", "C"],
+  "series": [
+    { "name": "S", "values": [1, 2] }
+  ],
+  "expectError": "E-CHART-004"
+}

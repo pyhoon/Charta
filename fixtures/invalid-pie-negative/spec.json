@@ -1,0 +1,8 @@
+{
+  "type": "pie",
+  "categories": ["A", "B"],
+  "series": [
+    { "name": "S", "values": [-1, 5] }
+  ],
+  "expectError": "E-CHART-005"
+}

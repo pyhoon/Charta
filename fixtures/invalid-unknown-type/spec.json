@@ -1,0 +1,8 @@
+{
+  "type": "radar",
+  "categories": ["A"],
+  "series": [
+    { "name": "S", "values": [1] }
+  ],
+  "expectError": "E-CHART-001"
+}

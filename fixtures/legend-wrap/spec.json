@@ -1,0 +1,18 @@
+{
+  "type": "bar",
+  "width": 320,
+  "height": 280,
+  "title": "A deliberately long title that wraps across the available width",
+  "subtitle": "Long legend labels exercise the multi-row legend layout",
+  "categories": ["Jan", "Feb", "Mar"],
+  "valueFormat": "#,##0",
+  "showLegend": true,
+  "series": [
+    { "name": "Primary wholesale channel", "values": [10, 20, 30] },
+    { "name": "Secondary retail channel", "values": [8, 14, 22] },
+    { "name": "Online marketplace", "values": [5, 9, 13] },
+    { "name": "Partner network", "values": [3, 6, 9] },
+    { "name": "Direct enterprise", "values": [2, 4, 6] },
+    { "name": "Other", "values": [1, 2, 3] }
+  ]
+}

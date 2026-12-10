@@ -1,0 +1,12 @@
+{
+  "type": "bar",
+  "width": 400,
+  "height": 240,
+  "title": "Quarterly revenue",
+  "categories": ["Q1", "Q2", "Q3", "Q4"],
+  "valueFormat": "#,##0",
+  "series": [
+    { "name": "North", "values": [1200, 1450, 1600, 1800] },
+    { "name": "South", "values": [900, 1100, 1250, 1400] }
+  ]
+}

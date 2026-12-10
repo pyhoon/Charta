@@ -1,0 +1,11 @@
+{
+  "type": "pie",
+  "width": 380,
+  "height": 260,
+  "title": "Market share",
+  "categories": ["North", "South", "East", "West"],
+  "valueFormat": "#,##0",
+  "series": [
+    { "name": "Share", "values": [35, 25, 22, 18] }
+  ]
+}

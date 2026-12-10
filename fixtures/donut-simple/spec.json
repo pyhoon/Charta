@@ -1,0 +1,11 @@
+{
+  "type": "donut",
+  "width": 380,
+  "height": 260,
+  "title": "Traffic sources",
+  "categories": ["Search", "Direct", "Social", "Referral"],
+  "valueFormat": "#,##0",
+  "series": [
+    { "name": "Sessions", "values": [5400, 3100, 2100, 900] }
+  ]
+}

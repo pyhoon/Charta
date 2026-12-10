@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="320" height="280" viewBox="0 0 320 280" data-charta-scene="1">
+<rect x="0" y="0" width="320" height="280" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">A deliberately long title that wraps across</text>
+<text x="12" y="38" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">the available width</text>
+<text x="12" y="52.4" font-family="Arial" font-size="9" fill="#555555" xml:space="preserve">Long legend labels exercise the multi-row legend layout</text>
+<rect x="29.8" y="58" width="278.2" height="144.6" fill="#ffffff"/>
+<line x1="29.8" y1="202.6" x2="308" y2="202.6" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="19.4" y="204.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">0</text>
+<line x1="26.8" y1="202.6" x2="29.8" y2="202.6" stroke="#666666" stroke-width="0.5"/>
+<line x1="29.8" y1="154.4" x2="308" y2="154.4" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="156" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">10</text>
+<line x1="26.8" y1="154.4" x2="29.8" y2="154.4" stroke="#666666" stroke-width="0.5"/>
+<line x1="29.8" y1="106.2" x2="308" y2="106.2" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="107.8" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">20</text>
+<line x1="26.8" y1="106.2" x2="29.8" y2="106.2" stroke="#666666" stroke-width="0.5"/>
+<line x1="29.8" y1="58" x2="308" y2="58" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="59.6" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">30</text>
+<line x1="26.8" y1="58" x2="29.8" y2="58" stroke="#666666" stroke-width="0.5"/>
+<line x1="29.8" y1="202.6" x2="308" y2="202.6" stroke="#666666" stroke-width="0.5"/>
+<line x1="29.8" y1="58" x2="29.8" y2="202.6" stroke="#666666" stroke-width="0.5"/>
+<line x1="76.17" y1="202.6" x2="76.17" y2="205.6" stroke="#666666" stroke-width="0.5"/>
+<text x="69.57" y="214" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Jan</text>
+<line x1="168.9" y1="202.6" x2="168.9" y2="205.6" stroke="#666666" stroke-width="0.5"/>
+<text x="162.3" y="214" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Feb</text>
+<line x1="261.63" y1="202.6" x2="261.63" y2="205.6" stroke="#666666" stroke-width="0.5"/>
+<text x="255.03" y="214" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Mar</text>
+<rect x="44.21" y="154.4" width="9.82" height="48.2" fill="#1f4e79"/>
+<rect x="55.03" y="164.04" width="9.82" height="38.56" fill="#c55a11"/>
+<rect x="65.85" y="178.5" width="9.82" height="24.1" fill="#548235"/>
+<rect x="76.67" y="188.14" width="9.82" height="14.46" fill="#7030a0"/>
+<rect x="87.49" y="192.96" width="9.82" height="9.64" fill="#2e75b6"/>
+<rect x="98.3" y="197.78" width="9.82" height="4.82" fill="#bf9000"/>
+<rect x="136.94" y="106.2" width="9.82" height="96.4" fill="#1f4e79"/>
+<rect x="147.76" y="135.12" width="9.82" height="67.48" fill="#c55a11"/>
+<rect x="158.58" y="159.22" width="9.82" height="43.38" fill="#548235"/>
+<rect x="169.4" y="173.68" width="9.82" height="28.92" fill="#7030a0"/>
+<rect x="180.22" y="183.32" width="9.82" height="19.28" fill="#2e75b6"/>
+<rect x="191.04" y="192.96" width="9.82" height="9.64" fill="#bf9000"/>
+<rect x="229.68" y="58" width="9.82" height="144.6" fill="#1f4e79"/>
+<rect x="240.5" y="96.56" width="9.82" height="106.04" fill="#c55a11"/>
+<rect x="251.31" y="139.94" width="9.82" height="62.66" fill="#548235"/>
+<rect x="262.13" y="159.22" width="9.82" height="43.38" fill="#7030a0"/>
+<rect x="272.95" y="173.68" width="9.82" height="28.92" fill="#2e75b6"/>
+<rect x="283.77" y="188.14" width="9.82" height="14.46" fill="#bf9000"/>
+<rect x="12" y="226.2" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="230.6" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Primary wholesale channel</text>
+<rect x="139.68" y="226.2" width="8" height="8" fill="#c55a11"/>
+<text x="151.68" y="230.6" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Secondary retail channel</text>
+<rect x="12" y="239.8" width="8" height="8" fill="#548235"/>
+<text x="24" y="244.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Online marketplace</text>
+<rect x="111.04" y="239.8" width="8" height="8" fill="#7030a0"/>
+<text x="123.04" y="244.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Partner network</text>
+<rect x="196.88" y="239.8" width="8" height="8" fill="#2e75b6"/>
+<text x="208.88" y="244.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Direct enterprise</text>
+<rect x="12" y="253.4" width="8" height="8" fill="#bf9000"/>
+<text x="24" y="257.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Other</text>
+</svg>

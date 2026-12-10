@@ -7,10 +7,12 @@
 # Usage:
 #   .\tools\test.ps1
 #   .\tools\test.ps1 -NoBuild
+#   .\tools\test.ps1 -WriteGolden   # regenerate fixtures/*/expected/scene.svg
 
 [CmdletBinding()]
 param(
-    [switch]$NoBuild
+    [switch]$NoBuild,
+    [switch]$WriteGolden
 )
 
 $repo = Split-Path -Parent $PSScriptRoot
@@ -61,11 +63,14 @@ else {
 }
 
 $objects = Join-Path $project 'Objects'
+$fixtures = Join-Path $repo 'fixtures'
 $resultFile = Join-Path $objects 'charta-tests.txt'
 Remove-Item $resultFile -ErrorAction SilentlyContinue
 Push-Location $objects
 try {
-    $output = & $java "-Djava.awt.headless=true" -jar 'ChartaTests.jar' 2>&1 | Out-String
+    $javaArgs = @("-Djava.awt.headless=true", "-jar", "ChartaTests.jar", $fixtures)
+    if ($WriteGolden) { $javaArgs += "write" }
+    $output = & $java @javaArgs 2>&1 | Out-String
     $javaCode = $LASTEXITCODE
 }
 finally {

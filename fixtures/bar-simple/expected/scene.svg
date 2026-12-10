@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="400" height="240" viewBox="0 0 400 240" data-charta-scene="1">
+<rect x="0" y="0" width="400" height="240" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">Quarterly revenue</text>
+<rect x="43" y="29.6" width="345" height="160.2" fill="#ffffff"/>
+<line x1="43" y1="189.8" x2="388" y2="189.8" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="32.6" y="191.4" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">0</text>
+<line x1="40" y1="189.8" x2="43" y2="189.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="149.75" x2="388" y2="149.75" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="23.8" y="151.35" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">500</text>
+<line x1="40" y1="149.75" x2="43" y2="149.75" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="109.7" x2="388" y2="109.7" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="111.3" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">1,000</text>
+<line x1="40" y1="109.7" x2="43" y2="109.7" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="69.65" x2="388" y2="69.65" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="71.25" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">1,500</text>
+<line x1="40" y1="69.65" x2="43" y2="69.65" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="29.6" x2="388" y2="29.6" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="15" y="31.2" font-family="Arial" font-size="8" fill="#555555" xml:space="preserve">2,000</text>
+<line x1="40" y1="29.6" x2="43" y2="29.6" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="189.8" x2="388" y2="189.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="43" y1="29.6" x2="43" y2="189.8" stroke="#666666" stroke-width="0.5"/>
+<line x1="86.13" y1="189.8" x2="86.13" y2="192.8" stroke="#666666" stroke-width="0.5"/>
+<text x="81.72" y="201.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Q1</text>
+<line x1="172.38" y1="189.8" x2="172.38" y2="192.8" stroke="#666666" stroke-width="0.5"/>
+<text x="167.98" y="201.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Q2</text>
+<line x1="258.63" y1="189.8" x2="258.63" y2="192.8" stroke="#666666" stroke-width="0.5"/>
+<text x="254.23" y="201.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Q3</text>
+<line x1="344.88" y1="189.8" x2="344.88" y2="192.8" stroke="#666666" stroke-width="0.5"/>
+<text x="340.48" y="201.2" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Q4</text>
+<rect x="56.44" y="93.68" width="29.19" height="96.12" fill="#1f4e79"/>
+<rect x="86.63" y="117.71" width="29.19" height="72.09" fill="#c55a11"/>
+<rect x="142.69" y="73.66" width="29.19" height="116.15" fill="#1f4e79"/>
+<rect x="172.88" y="101.69" width="29.19" height="88.11" fill="#c55a11"/>
+<rect x="228.94" y="61.64" width="29.19" height="128.16" fill="#1f4e79"/>
+<rect x="259.13" y="89.68" width="29.19" height="100.13" fill="#c55a11"/>
+<rect x="315.19" y="45.62" width="29.19" height="144.18" fill="#1f4e79"/>
+<rect x="345.38" y="77.66" width="29.19" height="112.14" fill="#c55a11"/>
+<rect x="12" y="213.4" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="217.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">North</text>
+<rect x="56" y="213.4" width="8" height="8" fill="#c55a11"/>
+<text x="68" y="217.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">South</text>
+</svg>

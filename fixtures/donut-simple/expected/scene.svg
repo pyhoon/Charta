@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="380" height="260" viewBox="0 0 380 260" data-charta-scene="1">
+<rect x="0" y="0" width="380" height="260" fill="#ffffff"/>
+<text x="12" y="22.4" font-family="Arial" font-size="13" font-weight="bold" fill="#222222" xml:space="preserve">Traffic sources</text>
+<path d="M 190 129 L 190 44.51 A 84.49 84.49 0 0 1 206.06 211.95 Z" fill="#1f4e79" stroke="#ffffff" stroke-width="1"/>
+<path d="M 190 129 L 206.06 211.95 A 84.49 84.49 0 0 1 105.71 134.77 Z" fill="#c55a11" stroke="#ffffff" stroke-width="1"/>
+<path d="M 190 129 L 105.71 134.77 A 84.49 84.49 0 0 1 150.11 54.52 Z" fill="#548235" stroke="#ffffff" stroke-width="1"/>
+<path d="M 190 129 L 150.11 54.52 A 84.49 84.49 0 0 1 190 44.51 Z" fill="#7030a0" stroke="#ffffff" stroke-width="1"/>
+<path d="M 143.53 129 A 46.47 46.47 0 1 0 236.47 129 A 46.47 46.47 0 1 0 143.53 129 Z" fill="#ffffff"/>
+<rect x="12" y="233.4" width="8" height="8" fill="#1f4e79"/>
+<text x="24" y="237.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Search</text>
+<rect x="60.4" y="233.4" width="8" height="8" fill="#c55a11"/>
+<text x="72.4" y="237.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Direct</text>
+<rect x="108.8" y="233.4" width="8" height="8" fill="#548235"/>
+<text x="120.8" y="237.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Social</text>
+<rect x="157.2" y="233.4" width="8" height="8" fill="#7030a0"/>
+<text x="169.2" y="237.8" font-family="Arial" font-size="8" fill="#222222" xml:space="preserve">Referral</text>
+</svg>

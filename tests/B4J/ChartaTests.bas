@@ -1,4 +1,4 @@
-B4J=true
+﻿B4J=true
 Group=Tests
 ModulesStructureVersion=1
 Type=Class
@@ -19,7 +19,7 @@ Public Sub Initialize
 	Failures.Initialize
 End Sub
 
-Public Sub Run
+Public Sub Run (FixturesDir As String, WriteGolden As Boolean)
 	TestVersion
 	TestUnits
 	TestFormat
@@ -37,6 +37,7 @@ Public Sub Run
 	TestChartDeterminism
 	TestPngRender
 	TestSvgRender
+	RunFixtures(FixturesDir, WriteGolden)
 End Sub
 
 Public Sub SummaryText As String
@@ -521,4 +522,114 @@ Private Sub TestSvgRender
 	Dim lsc As ChartaScene = l.Build
 	Dim lsvg As String = ChartaSvg.Render(lsc)
 	Check(lsvg.IndexOf("<polyline ") >= 0, "svg polyline")
+End Sub
+
+'---------------------------------------------------------------- fixtures
+
+Public Sub RunFixtures (FixturesDir As String, WriteGolden As Boolean)
+	Dim names As List
+	Try
+		names = File.ListFiles(FixturesDir)
+	Catch
+		Checks = Checks + 1
+		Failures.Add("fixtures folder not found: " & FixturesDir)
+		Return
+	End Try
+	names.Sort(True)
+	For Each n As String In names
+		Dim dir As String = File.Combine(FixturesDir, n)
+		If File.Exists(dir, "spec.json") Then
+			CheckFixture(dir, n, WriteGolden)
+		End If
+	Next
+End Sub
+
+Private Sub CheckFixture (Dir As String, Name As String, WriteGolden As Boolean)
+	Dim fx As ChartaFixture
+	fx.Initialize
+	If fx.LoadFile(Dir, "spec.json") = False Then
+		Checks = Checks + 1
+		Failures.Add(Name & ": " & fx.ErrorMessage)
+		Return
+	End If
+
+	Dim c As ChartaChart = fx.BuildChart
+	Dim sc As ChartaScene = c.Build
+
+	If fx.ExpectError.Length > 0 Then
+		Checks = Checks + 1
+		If HasCode(c.Errors, fx.ExpectError) = False Then
+			Failures.Add(Name & ": expected error " & fx.ExpectError & ", got [" & Codes(c.Errors) & "]")
+		End If
+		Return
+	End If
+
+	If fx.ExpectWarning.Length > 0 Then
+		Checks = Checks + 1
+		If HasCode(c.Errors, fx.ExpectWarning) = False Then
+			Failures.Add(Name & ": expected warning " & fx.ExpectWarning)
+		End If
+	End If
+
+	If c.Errors.HasErrors Then
+		Checks = Checks + 1
+		Failures.Add(Name & ": unexpected errors [" & Codes(c.Errors) & "]")
+		Return
+	End If
+
+	Dim svg As String = ChartaSvg.Render(sc)
+	Dim outDir As String = File.Combine(Dir, "expected")
+
+	If WriteGolden Then
+		Try
+			File.MakeDir(Dir, "expected")
+		Catch
+			' already exists
+		End Try
+		File.WriteString(outDir, "scene.svg", svg)
+		Checks = Checks + 1
+		Return
+	End If
+
+	Checks = Checks + 1
+	If File.Exists(Dir, "expected\scene.svg") = False Then
+		Failures.Add(Name & ": missing expected\scene.svg (run tools\test.ps1 -WriteGolden)")
+		Return
+	End If
+	Dim golden As String = File.ReadString(Dir, "expected\scene.svg")
+	If golden <> svg Then
+		Failures.Add(Name & ": golden mismatch (" & FirstDiff(golden, svg) & ")")
+	End If
+End Sub
+
+Private Sub HasCode (D As ChartaDiagnostics, Code As String) As Boolean
+	For Each item As ChartaDiagnostic In D.Items
+		If item.Code = Code Then Return True
+	Next
+	Return False
+End Sub
+
+Private Sub Codes (D As ChartaDiagnostics) As String
+	Dim sb As StringBuilder
+	sb.Initialize
+	For Each item As ChartaDiagnostic In D.Items
+		sb.Append(item.Code).Append(" ")
+	Next
+	Dim s As String = sb.ToString
+	Return s.Trim
+End Sub
+
+Private Sub FirstDiff (A As String, B As String) As String
+	Dim n As Int = Min(A.Length, B.Length)
+	Dim lineNo As Int = 1
+	Dim i As Int = 0
+	Do While i < n
+		Dim ca As String = A.SubString2(i, i + 1)
+		Dim cb As String = B.SubString2(i, i + 1)
+		If ca <> cb Then Return "line " & lineNo & ", char " & (i + 1)
+		If ca = Chr(10) Then lineNo = lineNo + 1
+		i = i + 1
+	Loop
+	If A.Length <> B.Length Then Return "line " & lineNo & ", length " & A.Length & " vs " & B.Length
+	Return "identical"
 End Sub

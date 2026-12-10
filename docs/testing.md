@@ -1,0 +1,75 @@
+# Testing
+
+## Run the suite
+
+```powershell
+.\tools\test.ps1                 # build + unit, PNG and SVG-golden checks
+.\tools\test.ps1 -NoBuild        # reuse the existing jar
+.\tools\test.ps1 -WriteGolden    # regenerate fixtures/*/expected/scene.svg
+```
+
+The B4J console runner writes `charta-tests.txt` in its `Objects` folder.
+`tools/test.ps1` reads the first line and maps `errors=0` to exit code 0,
+because a B4J console app cannot set a process exit code itself.
+
+## What is covered
+
+| Area | Checks |
+|------|--------|
+| Units, rounding, invariant formatting | conversions, grouping, percent, negative sections |
+| Ticks and scales | 1/2/2.5/5/10 steps, log decades, category bands |
+| Scene contract | version, operation types, 0.01 pt rounding, plot rect |
+| Stub metrics | fixed advances, wrapping, explicit newlines |
+| Chart builder | line, bar, stacked bar, horizontal bar, pie, donut; validation codes |
+| PNG | signature bytes and pixel dimensions at 72/144/300 DPI; file write |
+| SVG | header/viewBox, escaping, LF-only output, deterministic repeat, pie path, polyline |
+| Fixtures | seven SVG goldens and three validation specs |
+
+## Fixture format
+
+Each fixture lives in `fixtures/<name>/`:
+
+```text
+spec.json                 chart definition and expectations
+expected/scene.svg        exact golden, LF endings
+```
+
+`spec.json` keys (all optional except `series`):
+
+| Key | Meaning |
+|-----|---------|
+| `type` | `line`, `bar`, `stackedbar`, `hbar`, `pie`, `donut` |
+| `width`, `height` | scene size in points |
+| `title`, `subtitle` | text blocks |
+| `valueFormat` | axis label pattern, for example `#,##0` |
+| `showLegend`, `showGrid`, `autoScale` | booleans |
+| `minValue`, `maxValue` | explicit axis bounds when `autoScale` is false |
+| `margin` | outer margin in points |
+| `palette` | array of `#rrggbb` strings |
+| `categories` | array of labels; omitted means `1..n` |
+| `series` | array of `{ "name", "colour", "values" }` |
+| `expectError` | diagnostic code the build must produce (no golden) |
+| `expectWarning` | diagnostic code the build must produce (golden still compared) |
+
+## Determinism rules
+
+- `ChartaChart` defaults to the stub metrics provider, so goldens do not
+  depend on fonts installed on the machine. Set `Chart.Metrics.UseStub = False`
+  only for app rendering or a deliberate platform-fidelity fixture.
+- SVG is LF-only, fixed precision (at most two decimals, trailing zeros
+  trimmed), scene order preserved, with no clock, locale, ids or timestamps.
+- Regenerate goldens only after reviewing the SVG diff. A golden change is a
+  behavioural change, not a formatting convenience.
+
+## Adding a fixture
+
+1. Create `fixtures/<name>/spec.json`.
+2. Run `.\tools\test.ps1 -WriteGolden`.
+3. Inspect `fixtures/<name>/expected/scene.svg` in a browser or editor.
+4. Run `.\tools\test.ps1` again and confirm `errors=0`.
+
+## B4A
+
+The B4A library and test sources compile against Android 36. The B4A PNG
+backend is compile-verified; an emulator smoke run is still pending. SVG is
+pure B4X and is covered by the B4J golden suite.
