@@ -1,0 +1,50 @@
+# Charta
+
+A headless-first, deterministic charting library for B4X (B4J and B4A).
+
+Charta turns a chart specification and in-memory data into a versioned display
+list ("scene") and renders it to **PNG** (at an explicit DPI) or **SVG**. It
+runs on B4J desktop, headless on a B4J server, and on B4A, from one shared
+source. It is designed to complement [Repot](../Repot) reports without being
+part of the Repot engine.
+
+- **Headless:** no Android view and no JavaFX window required (B4J uses AWT).
+- **Deterministic:** no ambient clock, locale, or screen DPI; SVG output is
+  golden-tested as text.
+- **Vector-capable:** SVG for HTML and print fidelity; PNG for fixed-layout
+  placement.
+- **MIT core:** no LGPL or donationware dependency.
+
+Status: **planning (M0).** See [PLAN.md](PLAN.md) for architecture, milestones
+and scope, and [docs/decisions](docs/decisions/README.md) for the accepted
+identity (ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
+
+The name is always qualified as **"Charta for B4X"**; the bare name is used by
+several unrelated chart and PDF products outside the B4X ecosystem.
+
+## Intended use
+
+```vb
+Dim Chart As ChartaChart
+Chart.Initialize
+Chart.Type = "bar"
+Chart.Width = 480
+Chart.Height = 240
+Chart.SetCategories(Months)
+Chart.AddSeries("Revenue", Revenue)
+
+Dim Scene As ChartaScene = Chart.Build
+File.WriteBytes(Dir, "chart.png", ChartaPng.Render(Scene, 144))
+```
+
+Then reference `chart.png` from a `.repot` template's `image` element, or use
+the SVG output directly in an HTML report.
+
+## Related projects
+
+- [Repot](../Repot) — the reporting engine this library is built to serve.
+- `RepotDesigner` — the designer application (separate project).
+
+## License
+
+MIT. The copyright holder line will be filled in before the first commit.

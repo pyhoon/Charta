@@ -1,0 +1,23 @@
+# Build output
+dist/
+Objects/
+bin/
+*.jar
+*.zip
+
+# B4X IDE artefacts
+AutoBackups/
+*.meta
+*.b4xlib
+
+# Test/output artefacts
+tests/**/out/
+fixtures/**/actual/
+*.png
+!docs/**/*.png
+!examples/**/*.png
+
+# Editor/OS noise
+.vscode/
+Thumbs.db
+desktop.ini
