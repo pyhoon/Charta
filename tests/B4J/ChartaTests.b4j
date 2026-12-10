@@ -1,0 +1,60 @@
+AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=json
+Library3=javaobject
+Module1=|relative|..\..\source\ChartaDiagnostic
+Module2=|relative|..\..\source\ChartaDiagnostics
+Module3=|relative|..\..\source\ChartaMetrics
+Module4=|relative|..\..\source\ChartaNumberFormat
+Module5=|relative|..\..\source\ChartaOp
+Module6=|relative|..\..\source\ChartaScale
+Module7=|relative|..\..\source\ChartaScene
+Module8=|relative|..\..\source\ChartaSeries
+Module9=|relative|..\..\source\ChartaTextMetrics
+Module10=|relative|..\..\source\ChartaTickSet
+Module11=|relative|..\..\source\ChartaTicks
+Module12=|relative|..\..\source\ChartaUnits
+Module13=|relative|..\..\source\ChartaVersion
+Module14=ChartaTests
+NumberOfFiles=0
+NumberOfLibraries=3
+NumberOfModules=14
+Version=10.7
+@EndOfDesignText@
+'Charta M1 test harness.
+'
+'Usage:
+'  java -jar ChartaTests.jar
+'
+'Writes charta-tests.txt next to the jar. tools/test.ps1 greps the first
+'line for errors=0 and maps it to a process exit code, because a B4J console
+'app cannot set one itself.
+
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+#End Region
+
+Sub Process_Globals
+
+End Sub
+
+Sub AppStart (Args() As String)
+	Dim t As ChartaTests
+	t.Initialize
+	t.Run
+
+	Dim result As String
+	If t.Failures.Size = 0 Then
+		result = "PASS checks=" & t.Checks & " errors=0"
+	Else
+		result = "FAIL checks=" & t.Checks & " errors=" & t.Failures.Size
+	End If
+	File.WriteString(File.DirApp, "charta-tests.txt", result & CRLF & t.SummaryText & CRLF)
+	Log(result)
+	For Each f As String In t.Failures
+		Log("  " & f)
+	Next
+End Sub

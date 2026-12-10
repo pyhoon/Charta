@@ -62,6 +62,18 @@ Rules:
   reason Repot uses `ReportDrawOp`: B4X has no stable interface mechanism at
   this boundary and a canonical writer can serialise it without reflection.
 
+Field mapping for the less obvious operations:
+
+- `polyline`: `Points` holds flat x,y pairs (`x0,y0,x1,y1,…`). `StrokeWidth`
+  and `StrokeColour` draw the open path; `FillColour` fills it as a closed
+  polygon.
+- `arc`: `X` and `Y` are the centre; `W` is the radius; `X2` is the start
+  angle in degrees clockwise from east; `Y2` is the sweep in degrees (positive
+  clockwise). `FillColour` fills the sector, `StrokeColour` draws its outline.
+- `image`: `X`, `Y`, `W`, `H` are the destination rectangle; `ResourcePath` is
+  a normalised path; `Handle` is a process-local object and is never
+  serialised.
+
 ## Text and metrics
 
 Label placement needs text measurement, which is platform-specific. The scene

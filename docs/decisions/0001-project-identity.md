@@ -34,7 +34,7 @@ The published identity is qualified as **Charta for B4X**:
 | Library package | `Charta.b4xlib` |
 | Module prefix | `Charta*` (for example `ChartaChart`, `ChartaScene`) |
 | Forum/README title | "Charta for B4X" |
-| Git repository (when created) | `charta-b4x` |
+| Git repository | `pyhoon/Charta` |
 
 Module names are prefixed because B4X compiles all library modules into one
 project namespace; a generic module such as `Charts` would risk collisions.
@@ -54,7 +54,7 @@ Consequences:
 
 1. The bare name must never be presented as a global, cross-ecosystem brand.
    All public text says "Charta for B4X" or "Charta (B4X)".
-2. The repository name `charta-b4x` disambiguates search results.
+2. The repository `pyhoon/Charta` disambiguates search results by owner.
 3. The collision is tolerable for a B4X-targeted MIT library, where discovery
    happens on the B4X forum, but it is a reason to revisit the name if Charta
    is ever published beyond B4X.
@@ -82,6 +82,5 @@ existing Charta products.
 - The core package is MIT. Optional adapters that touch LGPL components
   (JFreeChart, Pygal) or JavaFX (GPLv2+CE) are documented separately and are
   never linked into `Charta.b4xlib`.
-- The copyright holder line in `LICENSE` is provisional ("Charta
-  contributors") and must be replaced with the real holder before the first
-  public release.
+- The copyright holder line in `LICENSE` is `pyhoon` (the GitHub handle),
+  set at the owner's request.

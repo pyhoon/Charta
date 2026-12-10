@@ -15,9 +15,12 @@ part of the Repot engine.
   placement.
 - **MIT core:** no LGPL or donationware dependency.
 
-Status: **planning (M0).** See [PLAN.md](PLAN.md) for architecture, milestones
-and scope, and [docs/decisions](docs/decisions/README.md) for the accepted
-identity (ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
+Status: **M1 complete (deterministic core).** The core compiles on B4J and
+B4A and passes 80 unit checks (`tools/test.ps1`); `dist\Charta.b4xlib` is
+built by `tools/package-b4xlib.ps1`. No renderer yet: the PNG/SVG backends
+are M3/M4. See [PLAN.md](PLAN.md) for architecture, milestones and scope,
+and [docs/decisions](docs/decisions/README.md) for the accepted identity
+(ADR 0001) and scene contract (ADR 0002). Nothing is published yet.
 
 The name is always qualified as **"Charta for B4X"**; the bare name is used by
 several unrelated chart and PDF products outside the B4X ecosystem.
@@ -47,4 +50,4 @@ the SVG output directly in an HTML report.
 
 ## License
 
-MIT. The copyright holder line will be filled in before the first commit.
+MIT © 2026 pyhoon.

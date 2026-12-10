@@ -1,0 +1,44 @@
+AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=jcore
+Library2=json
+Library3=javaobject
+Module1=|relative|..\ChartaDiagnostic
+Module2=|relative|..\ChartaDiagnostics
+Module3=|relative|..\ChartaMetrics
+Module4=|relative|..\ChartaNumberFormat
+Module5=|relative|..\ChartaOp
+Module6=|relative|..\ChartaScale
+Module7=|relative|..\ChartaScene
+Module8=|relative|..\ChartaSeries
+Module9=|relative|..\ChartaTextMetrics
+Module10=|relative|..\ChartaTickSet
+Module11=|relative|..\ChartaTicks
+Module12=|relative|..\ChartaUnits
+Module13=|relative|..\ChartaVersion
+NumberOfFiles=0
+NumberOfLibraries=3
+NumberOfModules=13
+Version=10.7
+@EndOfDesignText@
+#Region Project Attributes
+	#CommandLineArgs:
+	#MergeLibraries: True
+#End Region
+#Region Project Copyright
+#LibraryName: Charta
+#LibraryAuthor: pyhoon
+#LibraryVersion: 0.1
+'Builds the Charta library. It also runs as a console smoke check so the
+'command-line build proves the modules link (tools/test.ps1, tools/package-b4xlib.ps1).
+#End Region
+
+Sub Process_Globals
+
+End Sub
+
+Sub AppStart (Args() As String)
+	Dim mm As Double = ChartaUnits.Millimetres(12)
+	Log("Charta " & ChartaVersion.LibraryVersion & " loaded; 12mm = " & ChartaUnits.FormatNumber(mm, 4) & " pt")
+End Sub
