@@ -28,6 +28,13 @@ Public Sub Run
 	TestScene
 	TestMetrics
 	TestDiagnostics
+	TestBarChart
+	TestLineChart
+	TestStackedChart
+	TestHBarChart
+	TestPieChart
+	TestChartValidation
+	TestChartDeterminism
 End Sub
 
 Public Sub SummaryText As String
@@ -229,4 +236,183 @@ Private Sub TestDiagnostics
 	Check(d.WarningCount = 1, "warning count")
 	Check(d.Items.Size = 2, "item count")
 	Check(d.ToLines.Size = 2, "to lines")
+End Sub
+
+Private Sub TestBarChart
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.Width = 400
+	c.Height = 240
+	c.Title = "Revenue"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 30))
+	c.AddSeries("B", Numbers(5, 15, 25))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "bar builds")
+	Check(sc.OpCount > 15, "bar ops")
+	Check(CountOps(sc, "rect") >= 6, "bar rects")
+	Check(CountOps(sc, "text") > 0, "bar text")
+	Check(sc.Plot.Size = 4, "bar plot")
+End Sub
+
+Private Sub TestLineChart
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "line"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 15))
+	c.AddSeries("B", Numbers(5, 15, 25))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "line builds")
+	Check(CountOps(sc, "polyline") = 2, "line polylines")
+	Check(CountOps(sc, "arc") = 6, "line markers")
+End Sub
+
+Private Sub TestStackedChart
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "stackedbar"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 30))
+	c.AddSeries("B", Numbers(5, 15, 25))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "stacked builds")
+	Check(CountOps(sc, "rect") >= 6, "stacked rects")
+End Sub
+
+Private Sub TestHBarChart
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "hbar"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(10, 20, 30))
+	c.AddSeries("B", Numbers(5, 15, 25))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "hbar builds")
+	Check(CountOps(sc, "rect") >= 6, "hbar rects")
+End Sub
+
+Private Sub TestPieChart
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "pie"
+	c.SetCategories(Cats3)
+	c.AddSeries("Share", Numbers(10, 20, 30))
+	Dim sc As ChartaScene = c.Build
+	Check(c.Errors.HasErrors = False, "pie builds")
+	Check(CountOps(sc, "arc") = 3, "pie slices")
+
+	Dim c2 As ChartaChart
+	c2.Initialize
+	c2.ChartType = "donut"
+	c2.SetCategories(Cats3)
+	c2.AddSeries("Share", Numbers(10, 20, 30))
+	Dim sc2 As ChartaScene = c2.Build
+	Check(c2.Errors.HasErrors = False, "donut builds")
+	Check(CountOps(sc2, "arc") = 4, "donut slices plus hole")
+End Sub
+
+Private Sub TestChartValidation
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "nope"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(1, 2, 3))
+	c.Build
+	Check(c.Errors.HasErrors, "unknown type rejected")
+
+	Dim c2 As ChartaChart
+	c2.Initialize
+	c2.SetCategories(Cats3)
+	c2.AddSeries("A", Numbers2(1, 2))
+	c2.Build
+	Check(c2.Errors.HasErrors, "length mismatch rejected")
+
+	Dim c3 As ChartaChart
+	c3.Initialize
+	c3.ChartType = "pie"
+	c3.SetCategories(Cats3)
+	c3.AddSeries("A", Numbers(-1, 2, 3))
+	c3.Build
+	Check(c3.Errors.HasErrors, "negative pie rejected")
+
+	Dim c4 As ChartaChart
+	c4.Initialize
+	c4.Width = 0
+	c4.SetCategories(Cats3)
+	c4.AddSeries("A", Numbers(1, 2, 3))
+	c4.Build
+	Check(c4.Errors.HasErrors, "zero width rejected")
+
+	Dim c5 As ChartaChart
+	c5.Initialize
+	c5.AddSeries("A", Numbers(1, 2, 3))
+	Dim sc5 As ChartaScene = c5.Build
+	Check(c5.Errors.HasErrors = False, "auto categories build")
+	Check(c5.Categories.Size = 3, "auto categories count")
+	Check(c5.Errors.WarningCount = 1, "auto categories warning")
+
+	Dim c6 As ChartaChart
+	c6.Initialize
+	c6.Build
+	Check(c6.Errors.HasErrors, "empty chart rejected")
+End Sub
+
+Private Sub TestChartDeterminism
+	Dim c As ChartaChart
+	c.Initialize
+	c.ChartType = "bar"
+	c.SetCategories(Cats3)
+	c.AddSeries("A", Numbers(1, 2, 3))
+	c.AddSeries("B", Numbers(3, 2, 1))
+	Dim a As ChartaScene = c.Build
+	Dim n1 As Int = a.OpCount
+	Dim x1 As Double = FirstTextX(a)
+	Dim b As ChartaScene = c.Build
+	Check(b.OpCount = n1, "stable op count")
+	Check(Near(FirstTextX(b), x1, 0.000001), "stable text geometry")
+End Sub
+
+'---------------------------------------------------------------- chart helpers
+
+Private Sub Cats3 As List
+	Dim l As List
+	l.Initialize
+	l.Add("Jan")
+	l.Add("Feb")
+	l.Add("Mar")
+	Return l
+End Sub
+
+Private Sub Numbers (A As Double, B As Double, C As Double) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	l.Add(C)
+	Return l
+End Sub
+
+Private Sub Numbers2 (A As Double, B As Double) As List
+	Dim l As List
+	l.Initialize
+	l.Add(A)
+	l.Add(B)
+	Return l
+End Sub
+
+Private Sub CountOps (sc As ChartaScene, OpType As String) As Int
+	Dim n As Int = 0
+	For Each op As ChartaOp In sc.Ops
+		If op.OpType = OpType Then n = n + 1
+	Next
+	Return n
+End Sub
+
+Private Sub FirstTextX (sc As ChartaScene) As Double
+	For Each op As ChartaOp In sc.Ops
+		If op.OpType = "text" Then Return op.X
+	Next
+	Return -1
 End Sub

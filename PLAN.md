@@ -1,6 +1,6 @@
 # Charta — a headless-first charting library for B4X
 
-Status: **planning; M0 and M1 complete (2026-12-10).** This document is the
+Status: **planning; M0–M2 complete (2026-12-10).** This document is the
 plan of record for a standalone charting library that complements Repot
 without becoming part of its engine.
 
@@ -231,12 +231,12 @@ This mirrors Repot's "ask for numbers, lay out deterministically" rule.
 ```vb
 Dim Chart As ChartaChart
 Chart.Initialize
-Chart.Type = "bar"                    ' line|area|bar|stackedbar|hbar|pie|donut|scatter|bubble
+Chart.ChartType = "bar"               ' line|bar|stackedbar|hbar|pie|donut|scatter|bubble
 Chart.Width = 480                     ' points
 Chart.Height = 240
 Chart.Title = "Revenue by month"
 Chart.Palette = Array("#1f4e79", "#c55a11", "#548235")
-Chart.NumberFormat = "#,##0"
+Chart.ValueFormat = "#,##0"
 
 Chart.SetCategories(Months)           ' List of String
 Chart.AddSeries("Revenue", Revenue)   ' List of Double
@@ -342,11 +342,12 @@ Indicative: v0.1 (PNG only) at M0–M3, about 6–8 weeks; v1.0 at M0–M7,
 about 8–11 weeks. Vector/SVG is deliberately early because it is the real
 differentiator and the cheapest golden format.
 
-**Progress (2026-12-10):** M0 and M1 are complete. The deterministic core
+**Progress (2026-12-10):** M0–M2 are complete. The deterministic core
 (units, scene/op contract, linear/log/category scales, 1/2/2.5/5/10 ticks,
-number formats, stub metrics, diagnostics) compiles on B4J and B4A and
-passes 80 checks. `dist\Charta.b4xlib` is packaged. Next: M2 (chart types
-and the `ChartaChart` entry point).
+number formats, stub metrics, diagnostics) and the chart builder (line, bar,
+stacked bar, horizontal bar, pie, donut; axes, ticks, title, legend) compile
+on B4J and B4A and pass 106 checks. `dist\Charta.b4xlib` is packaged. Next:
+M3 (B4J AWT and B4A Canvas PNG backends).
 
 Post-1.0, demand-gated: candle, waterfall, radar, bubble, Gantt (learn from
 `xGantt`), interactive UI wrapper (xChart snapshots), Chart.js HTML adapter,

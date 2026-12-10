@@ -16,8 +16,14 @@ Keep a Changelog; versions follow Semantic Versioning once 1.0 is reached.
   and category labels.
 - Stub metrics provider with documented advances and injected line metrics,
   so goldens do not depend on installed fonts.
+- Chart builder (`ChartaChart`): line, grouped bar, stacked bar, horizontal
+  bar, pie and donut; automatic value scales, 1/2/2.5/5/10 ticks, category
+  labels with overlap thinning, title/subtitle, legend, palette and explicit
+  value formats.
+- Chart validation diagnostics: unknown type, zero size, missing series,
+  category/value length mismatch, negative or zero pie data.
 - Structured diagnostics collection (errors, warnings, stable codes).
-- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 80-check
+- B4J and B4A library projects; `dist\Charta.b4xlib` packaging; 106-check
   unit-test harness (`tools/test.ps1`).
 
 ### Notes
